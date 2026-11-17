@@ -63,7 +63,7 @@ export default function BeyondEditor() {
           });
         });
 
-        gsap.fromTo('.be-cert-title, .be-coding-title', { y: 40, opacity: 0 }, {
+        gsap.fromTo('.be-cert-title', { y: 40, opacity: 0 }, {
           y: 0, opacity: 1, duration: 0.85, ease: 'power3.out', stagger: 0.1,
           scrollTrigger: { trigger: '.be-certifications', start: 'top 81%', once: true }
         });
@@ -194,7 +194,7 @@ export default function BeyondEditor() {
           <div className="be-coding-grid">
             {codingProfiles.map((site, index) => (
               <a href={site.url} key={site.name} className="be-coding-card" target="_blank" rel="noopener noreferrer" aria-label={'View '+site.name+' coding profile'}>
-                <span className="be-coding-platform"><span className="be-coding-symbol" aria-hidden="true">{['⌘','{ }','&lt;/&gt;'][index] === '&lt;/&gt;' ? '</>' : ['⌘','{ }','</>'][index]}</span>{site.name}</span>
+                <span className="be-coding-platform"><span className="be-coding-symbol" aria-hidden="true">{['⌘', '{ }', '</>'][index]}</span>{site.name}</span>
                 <strong><CountNumber text={site.count} /></strong>
                 <span className="be-coding-subline">Problems solved · résumé figure</span>
                 <span className="be-coding-explore">VIEW PROFILE <i aria-hidden="true">↗</i></span>
