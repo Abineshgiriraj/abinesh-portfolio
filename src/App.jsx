@@ -45,6 +45,7 @@ function App() {
 
         <nav aria-label="Main navigation">
           <a href="#about">About</a>
+          <a href="#journey">Journey</a>
           <a href="#projects">Projects</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -52,53 +53,53 @@ function App() {
 
       <main>
         <section className="hero" id="home">
-          <div className="hero-content">
-            <p className="eyebrow">
-              <span className="status-dot"></span>
-              JUNIOR SOFTWARE DEVELOPER
-            </p>
+          <div className="hero-content hero-entrance">
+            <p className="eyebrow"><span className="status-dot" aria-hidden="true"></span>JUNIOR SOFTWARE DEVELOPER</p>
+            <p className="hero-overline">Hi, I'm Abinesh G.</p>
 
             <h1>
-              Building software.
+              From curiosity
               <br />
-              <span>Solving real problems.</span>
+              to <span>real-world impact.</span>
             </h1>
 
             <p className="hero-description">
-              Hey, I'm Abinesh G. I develop web applications,
-              intelligent AI solutions, and data-driven systems
-              that solve real-world challenges.
+              I turn ideas into working software. With a foundation in
+              Artificial Intelligence and Data Science, I build web applications,
+              APIs, intelligent systems, and practical solutions to real problems.
+            </p>
+
+            <p className="hero-current">
+              <span className="hero-current-dot" aria-hidden="true"></span>
+              Currently building at <strong>Ascent E-Digit Solutions</strong>
             </p>
 
             <div className="hero-actions">
-              <a className="btn-primary" href="#projects">
-                Explore My Work ↗
-              </a>
-              <a className="btn-secondary" href="#contact">
-                Let's Connect
-              </a>
+              <a className="btn-primary" href="#journey">Explore My Journey ↗</a>
+              <a className="btn-secondary" href="#projects">See My Work</a>
+            </div>
+            <div className="hero-socials" aria-label="Social links">
+              <a href="https://github.com/Abineshgiriraj" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://www.linkedin.com/in/abinesh-giriraj-429279265/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a href="mailto:05abinesh06@gmail.com">Email ↗</a>
             </div>
           </div>
 
-          <div className="hero-visual">
-            <div className="visual-glow"></div>
-            <div className="developer-card">
-              <div className="card-top">
-                <span className="card-dots">● ● ●</span>
-                <span>developer.profile</span>
-              </div>
-              <div className="code-content">
-                <p><span className="code-purple">const</span> developer = {'{'}</p>
-                <p>&nbsp;&nbsp;name: <span className="code-green">"Abinesh G"</span>,</p>
-                <p>&nbsp;&nbsp;role: <span className="code-green">"Software Developer"</span>,</p>
-                <p>&nbsp;&nbsp;focus: [</p>
-                <p>&nbsp;&nbsp;&nbsp;&nbsp;<span className="code-green">"Web Development"</span>,</p>
-                <p>&nbsp;&nbsp;&nbsp;&nbsp;<span className="code-green">"AI / ML"</span>,</p>
-                <p>&nbsp;&nbsp;&nbsp;&nbsp;<span className="code-green">"Problem Solving"</span></p>
-                <p>&nbsp;&nbsp;]</p>
-                <p>{'};'}</p>
-              </div>
-            </div>
+          <div className="hero-visual hero-portrait-wrap">
+            <div className="portrait-orbit" aria-hidden="true"></div>
+            <figure className="portrait-frame">
+              <img
+                className="profile-photo"
+                src="/Profile.png"
+                alt="Portrait of Abinesh G"
+                fetchPriority="high"
+              />
+              <figcaption className="portrait-caption">
+                <span>ABINESH G</span>
+                <span>DEVELOPER / PROBLEM SOLVER</span>
+              </figcaption>
+            </figure>
+            <div className="portrait-tag">Code <span>×</span> Intelligence <span>×</span> Impact</div>
           </div>
         </section>
 
@@ -106,10 +107,11 @@ function App() {
           <p className="section-label">01 / ABOUT</p>
           <h2>Engineering meets curiosity.</h2>
           <p className="section-description">
-            I'm a software developer with a background in Artificial
-            Intelligence and Data Science. My work spans web
-            development, APIs, databases, GIS, and intelligent
-            applications.
+            My interest in technology began with learning how code can solve
+            everyday challenges. Studying Artificial Intelligence and Data
+            Science gave me the foundation to experiment, build and keep learning.
+            Today, I apply that curiosity to real applications involving web
+            development, databases, APIs, AI and GIS.
           </p>
 
           <div className="skills">
@@ -119,8 +121,47 @@ function App() {
           </div>
         </section>
 
+        <section className="section journey-section" id="journey">
+          <p className="section-label">02 / MY JOURNEY</p>
+          <h2>Learning. Building. Growing.</h2>
+          <p className="section-description">
+            Every stage taught me something different: the fundamentals,
+            how to experiment, and how to deliver software that people use.
+          </p>
+
+          <div className="journey-list">
+            <article className="journey-item">
+              <span className="journey-date">2022 — 2026</span>
+              <div>
+                <p className="journey-type">THE FOUNDATION</p>
+                <h3>B.Tech in Artificial Intelligence &amp; Data Science</h3>
+                <p>At KIT, I developed my programming foundations and explored
+                  how data, algorithms, and software work together.</p>
+              </div>
+            </article>
+            <article className="journey-item">
+              <span className="journey-date">JULY 2024</span>
+              <div>
+                <p className="journey-type">FIRST INDUSTRY EXPOSURE</p>
+                <h3>AI with Python Intern · Live Stream Technologies</h3>
+                <p>I worked with Python-based AI models and gained exposure
+                  to image processing, chatbots, and prediction systems.</p>
+              </div>
+            </article>
+            <article className="journey-item">
+              <span className="journey-date">MAY 2026 — PRESENT</span>
+              <div>
+                <p className="journey-type">BUILDING FOR REAL USERS</p>
+                <h3>Junior Software Developer · Ascent E-Digit Solutions</h3>
+                <p>I'm contributing to applications involving CCTV video analytics,
+                  vehicle tracking and GIS, APIs, reporting, and AI-powered solutions.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
         <section className="section" id="projects">
-          <p className="section-label">02 / SELECTED WORK</p>
+          <p className="section-label">03 / SELECTED WORK</p>
           <h2>Things I've built.</h2>
 
           <div className="project-grid">
@@ -136,7 +177,7 @@ function App() {
         </section>
 
         <section className="section contact-section" id="contact">
-          <p className="section-label">03 / CONTACT</p>
+          <p className="section-label">04 / CONTACT</p>
           <h2>Let's build something meaningful.</h2>
           <p className="section-description">
             Interested in collaborating or discussing an opportunity?
