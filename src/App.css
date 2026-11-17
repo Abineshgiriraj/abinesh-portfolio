@@ -481,3 +481,33 @@ a:focus-visible { outline: 2px solid #4ade80; outline-offset: 5px; }
   .project-card.complete-project-card { padding: 22px; }
   .footer { align-items: flex-start; }
 }
+
+/* Homepage: official React Bits Split Text and Profile Card */
+.motion-hero { position: relative; isolation: isolate; }
+.motion-hero-content { position: relative; z-index: 2; animation: none; }
+.motion-headline { max-width: 800px; }
+.motion-headline .split-parent { display: inline-block; max-width: 100%; vertical-align: top; }
+.motion-headline .headline-line { line-height: 1.15; }
+.motion-profile-wrap { position: relative; z-index: 2; display: flex; align-items: center; flex-direction: column; justify-content: center; min-width: 0; animation: none; }
+.motion-profile-wrap .portrait-orbit { width: min(115%, 520px); }
+.emerald-profile-card { width: min(100%, 390px); }
+.emerald-profile-card .profile-card__body { border: 1px solid rgba(74,222,128,.20); }
+.emerald-profile-card .profile-card__tile { aspect-ratio: 4 / 5; }
+.emerald-profile-card .profile-card__photo { object-position: center 20%; }
+.emerald-profile-card .profile-card__tile-rim { box-shadow: inset 0 0 0 1px rgba(74,222,128,.15); }
+.emerald-profile-card .profile-card__name { color: #ffffff; }
+.emerald-profile-card .profile-card__title { color: #b2eec4; }
+.motion-profile-wrap .portrait-tag { position: relative; z-index: 3; }
+@media(max-width: 800px) {
+  .motion-hero { gap: 55px; }
+  .motion-profile-wrap { width: min(100%, 430px); }
+  .emerald-profile-card { width: min(100%, 370px); }
+}
+@media(max-width: 480px) {
+  .motion-headline { font-size: clamp(36px, 9vw, 55px); }
+  .motion-headline .split-parent { line-height: 1.16; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .motion-hero-content, .motion-profile-wrap { animation: none !important; }
+  .emerald-profile-card .profile-card__body { transition: none !important; }
+}
