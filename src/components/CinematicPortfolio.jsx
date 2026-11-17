@@ -2,12 +2,11 @@ import { useCallback, useEffect, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
-  profile, highlights, experience, skills, education,
-  publications, certifications, codingProfiles, strengths, languages
+  profile, highlights, experience, skills, education, languages
 } from '../data/portfolio';
 import SplitText from './animations/SplitText';
 import ProfileCard from './animations/ProfileCard';
-import { SkillMarquee, CountNumber, ResumeTicket, PulseAppreciation, SectionProgress } from './animations/MotionExtras';
+import { SkillMarquee, ResumeTicket, PulseAppreciation, SectionProgress } from './animations/MotionExtras';
 import IntroLoader from './IntroLoader';
 import ProjectGallery from './ProjectGallery';
 import ContactForm from './ContactForm';
