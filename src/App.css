@@ -324,3 +324,51 @@ a:focus-visible { outline: 2px solid #4ade80; outline-offset: 5px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* Storytelling hero and portrait */
+.hero { min-height: 760px; grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); gap: clamp(35px, 6vw, 80px); }
+.hero-content { position: relative; z-index: 1; }
+.hero-entrance { animation: hero-rise .8s ease both; }
+.hero-overline { color: #f2fcf4; font-size: clamp(18px, 2.2vw, 25px); font-weight: 600; margin: 32px 0 0; }
+.hero-current { display: inline-flex; align-items: center; gap: 10px; margin: 22px 0 0; color: #b5c8bb; font-size: 13px; line-height: 1.6; }
+.hero-current strong { color: #e7f7ec; font-weight: 600; }
+.hero-current-dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: #4ade80; }
+.hero-socials { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 30px; font-size: 13px; color: #a6b9ab; }
+.hero-socials a:hover { color: #4ade80; }
+.hero-portrait-wrap { display: grid; justify-items: center; align-items: center; isolation: isolate; animation: hero-rise 1s .15s ease both; }
+.portrait-orbit { position: absolute; width: 115%; aspect-ratio: 1; border: 1px solid rgba(34,197,94,.16); border-radius: 50%; box-shadow: 0 0 100px rgba(34,197,94,.08), inset 0 0 70px rgba(34,197,94,.05); z-index: -1; }
+.portrait-frame { position: relative; margin: 0; width: min(100%, 415px); aspect-ratio: 4 / 4.9; border-radius: 28px; overflow: hidden; background: #102017; border: 1px solid #315740; box-shadow: 0 34px 90px #0009, 0 0 50px rgba(34,197,94,.1); }
+.profile-photo { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block; }
+.portrait-frame::after { content: ""; position: absolute; inset: 42% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.85)); pointer-events: none; }
+.portrait-caption { position: absolute; z-index: 1; left: 24px; right: 24px; bottom: 22px; display: flex; flex-direction: column; gap: 6px; font-family: 'Space Grotesk',sans-serif; font-size: 22px; font-weight: 700; letter-spacing: .04em; }
+.portrait-caption span:last-child { color: #86efac; font-size: 11px; letter-spacing: .16em; font-weight: 500; }
+.portrait-tag { z-index: 1; background: #0b1d12; border: 1px solid #235536; border-radius: 100px; padding: 11px 20px; font-size: 12px; color: #d7f5df; margin-top: -18px; box-shadow: 0 8px 25px #0009; }
+.portrait-tag span { color: #4ade80; padding: 0 6px; }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Journey: simple, readable chronology */
+.journey-list { margin-top: 44px; border-left: 1px solid #275738; padding-left: 36px; display: grid; gap: 36px; }
+.journey-item { position: relative; display: grid; grid-template-columns: minmax(140px, .3fr) 1fr; align-items: start; gap: 25px; }
+.journey-item::before { content: ""; position: absolute; left: -42px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 5px #0c2115; }
+.journey-date { color: #86efac; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.journey-type { color: #53c77b; letter-spacing: .15em; font-size: 11px; font-weight: 700; margin: 0 0 9px; }
+.journey-item h3 { margin: 0 0 12px; font-size: 21px; line-height: 1.35; }
+.journey-item div > p:last-child { color: #9aafa3; font-size: 15px; line-height: 1.8; margin: 0; max-width: 650px; }
+@media(max-width: 800px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; gap: 55px; }
+  .hero-visual { width: min(100%, 430px); margin: 0 auto; }
+}
+@media(max-width: 600px) {
+  .navbar { gap: 12px; flex-wrap: wrap; }
+  .navbar nav { flex-wrap: wrap; gap: 14px; }
+  .hero { padding-top: 58px; }
+  .hero h1 { font-size: clamp(39px, 10vw, 60px); }
+  .journey-list { padding-left: 25px; }
+  .journey-item { grid-template-columns: 1fr; gap: 9px; }
+  .journey-item::before { left: -31px; }
+  .portrait-frame { border-radius: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-entrance, .hero-portrait-wrap { animation: none; }
+}
