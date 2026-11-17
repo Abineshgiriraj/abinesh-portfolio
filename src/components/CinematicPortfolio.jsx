@@ -75,11 +75,12 @@ function Header({ active, menuOpen, setMenuOpen }) {
 }
 
 function App() {
+  const safeMode = new URLSearchParams(window.location.search).get('safe') === '1';
   const [active, setActive] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
   const [skillGroup, setSkillGroup] = useState(0);
   const [introKey, setIntroKey] = useState(0);
-  const [introDone, setIntroDone] = useState(false);
+  const [introDone, setIntroDone] = useState(safeMode);
   const finishIntro = useCallback(() => setIntroDone(true), []);
 
   useEffect(() => {
@@ -99,7 +100,7 @@ function App() {
   }, [menuOpen]);
 
   useEffect(() => {
-    if (!introDone) return undefined;
+    if (!introDone || safeMode) return undefined;
     const match = gsap.matchMedia();
     match.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
@@ -129,7 +130,7 @@ function App() {
       return () => ctx.revert();
     });
     return () => match.revert();
-  }, [introDone]);
+  }, [introDone, safeMode]);
 
   const currentChapter = chapters.find(item => item.id === active) || chapters[0];
 
@@ -138,7 +139,7 @@ function App() {
       {!introDone && <IntroLoader onFinish={finishIntro} />}
       <a href="#main-content" className="cin-skip">Skip to content</a>
       <SectionProgress />
-      {introDone && <PortfolioGlowCursor />}
+      {introDone && !safeMode && <PortfolioErrorBoundary><PortfolioGlowCursor /></PortfolioErrorBoundary>}
       <Header active={active} menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       <div className="cin-chapter-rail" aria-hidden="true"><span>{currentChapter.number}</span><span className="cin-rail-line" /><span>07</span></div>
 
@@ -152,8 +153,8 @@ function App() {
               <p className="cin-hero-kicker"><span className="cin-online-dot" />{profile.role} <span className="cin-kicker-separator">/</span> {profile.location}</p>
               <h1 className="cin-hero-title">
                 <span className="cin-hero-small">Hello, I'm <em>Abinesh.</em></span>
-                <SplitText key={'one-' + introKey} tag="span" text="BUILDING" color="#f5fff7" className="cin-headline-first" textAlign="left" splitType="chars" delay={45} duration={0.9} effect="rise" trigger="load" />
-                <SplitText key={'two-' + introKey} tag="span" text="WHAT'S NEXT." color="#6fec9d" className="cin-headline-accent" textAlign="left" splitType="words" delay={120} duration={1.1} effect="wave" trigger="load" />
+                {safeMode ? <span className="cin-headline-first">BUILDING</span> : <SplitText key={'one-' + introKey} tag="span" text="BUILDING" color="#f5fff7" className="cin-headline-first" textAlign="left" splitType="chars" delay={45} duration={0.9} effect="rise" trigger="load" />}
+                {safeMode ? <span className="cin-headline-accent">WHAT'S NEXT.</span> : <SplitText key={'two-' + introKey} tag="span" text="WHAT'S NEXT." color="#6fec9d" className="cin-headline-accent" textAlign="left" splitType="words" delay={120} duration={1.1} effect="wave" trigger="load" />}
               </h1>
               <p className="cin-hero-copy">{profile.shortIntro}</p>
               <div className="cin-hero-actions">
