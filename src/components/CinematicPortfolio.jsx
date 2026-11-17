@@ -11,6 +11,7 @@ import IntroLoader from './IntroLoader';
 import ProjectGallery from './ProjectGallery';
 import ContactForm from './ContactForm';
 import BeyondEditor from './BeyondEditor';
+import PortfolioErrorBoundary from './PortfolioErrorBoundary';
 import PortfolioGlowCursor from './PortfolioGlowCursor';
 import './CinematicPortfolio.css';
 
@@ -267,7 +268,16 @@ function App() {
           </div>
         </section>
 
-        <BeyondEditor />
+        <PortfolioErrorBoundary fallback={(
+          <section id="beyond" className="portfolio-beyond-fallback">
+            <div className="cin-container">
+              <h2>Beyond the Editor</h2>
+              <p>My education, research, certifications and coding journey are temporarily unavailable. You can still explore the rest of my portfolio.</p>
+            </div>
+          </section>
+        )}>
+          <BeyondEditor />
+        </PortfolioErrorBoundary>
 
         <section id="contact" className="cin-section cin-contact">
           <div className="cin-contact-light" aria-hidden="true" />
