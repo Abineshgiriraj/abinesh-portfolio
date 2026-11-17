@@ -71,6 +71,7 @@ function ProjectCard({ project, number }) {
 
 function App() {
   const [projectFilter, setProjectFilter] = useState('All');
+  const [animationKey, setAnimationKey] = useState(0);
   const filteredProjects = projectFilter === 'All'
     ? projects
     : projects.filter((project) => project.category === projectFilter);
@@ -102,6 +103,7 @@ function App() {
             <p className="hero-overline">Hello, I'm {profile.name}.</p>
             <h1 id="hero-title" className="motion-headline">
               <SplitText
+                key={'headline-one-' + animationKey}
                 text="Building software."
                 tag="span"
                 className="headline-line"
@@ -115,6 +117,7 @@ function App() {
               />
               <br />
               <SplitText
+                key={'headline-two-' + animationKey}
                 text="Solving real problems."
                 tag="span"
                 className="headline-line"
@@ -132,6 +135,7 @@ function App() {
             <div className="hero-actions">
               <a className="btn-primary" href="#projects">Explore my work ↗</a>
               <a className="btn-secondary" href="#about">My story</a>
+              <button className="btn-secondary motion-replay-button" type="button" onClick={() => setAnimationKey(value => value + 1)} aria-label="Replay headline animation">↻ Replay intro</button>
             </div>
             <div className="hero-socials">
               <ExternalLink href={profile.github}>GitHub</ExternalLink>
