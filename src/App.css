@@ -511,3 +511,30 @@ a:focus-visible { outline: 2px solid #4ade80; outline-offset: 5px; }
   .motion-hero-content, .motion-profile-wrap { animation: none !important; }
   .emerald-profile-card .profile-card__body { transition: none !important; }
 }
+
+/* Full motion layer: sensible defaults and project card lighting */
+.navbar .logo { display: flex; align-items: center; justify-content: flex-start; position: relative; width: 164px; height: 40px; flex: 0 0 164px; }
+.navbar .logo .logo-fallback { position: absolute; inset: 0; display: flex; align-items: center; }
+.navbar .logo .navbar-tech-text { position: relative; z-index: 1; width: 164px; height: 40px; }
+.navbar .logo .tech-text-canvas { display: block; width: 100%; height: 100%; }
+.navbar .logo:hover .logo-fallback { opacity: 0; }
+.navbar .logo:not(:hover) .navbar-tech-text { opacity: .95; }
+.highlights-grid .motion-reveal { min-width: 0; }
+.project-grid .spotlight-card { min-width: 0; border: 1px solid #284c32; background: #0b1711; box-shadow: 0 16px 35px rgba(0,0,0,.16); border-radius: 18px; transition: transform .25s ease, border-color .25s ease; }
+.project-grid .spotlight-card:hover { transform: translateY(-7px); border-color: #3b8b52; }
+.project-grid .spotlight-card .spotlight-card__border,.project-grid .spotlight-card .spotlight-card__edge,.project-grid .spotlight-card .spotlight-card__light { pointer-events: none; }
+.project-grid .spotlight-card > :not(.spotlight-card__light):not(.spotlight-card__border):not(.spotlight-card__grain):not(.spotlight-card__edge) { position: relative; z-index: 1; }
+.skill-grid + .motion-marquee { margin-top: 36px; }
+.appreciation-row { margin-top: 35px; }
+.experience-card.motion-reveal, .education-card.motion-reveal, .cert-card.motion-reveal, .coding-card.motion-reveal,.skill-card.motion-reveal { will-change: auto; }
+@media (hover: none) { .project-grid .spotlight-card:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .project-grid .spotlight-card { transition: none; }
+  .project-grid .spotlight-card:hover { transform: none; }
+  .navbar .logo .logo-fallback { opacity: 1 !important; }
+  .navbar .logo .navbar-tech-text { display: none; }
+}
+
+.motion-replay-button { background: transparent; color: #b7e5c4; font: 600 13px 'DM Sans', sans-serif; cursor: pointer; }
+.motion-replay-button:hover { color: #4ade80; }
+@media (prefers-reduced-motion: reduce) { .motion-replay-button { display: none; } }
