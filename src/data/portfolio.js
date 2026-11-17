@@ -15,7 +15,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/abinesh-giriraj-429279265/',
   portrait: '/Profile.png',
   // Add a PDF to public/ and set this to its URL (e.g. '/Abinesh_G_Resume.pdf') when ready.
-  resumeUrl: '',
+  resumeUrl: '/Abinesh_G_Resume.pdf',
 };
 
 export const highlights = [
@@ -145,16 +145,6 @@ export const projects = [
     contributions: ['Dashboard reporting', 'Spending trend visualization', 'Data modeling'],
     technologies: ['Power BI', 'DAX', 'Data Visualization'],
     github: 'https://github.com/Abineshgiriraj/IT-Expenditure-Dashboard-Using-Power-BI-',
-  },
-  {
-    title: 'DevFolio — Previous Portfolio',
-    category: 'Personal',
-    type: 'Frontend / Personal Branding',
-    description: 'The previous version of my personal portfolio, built around a dark emerald theme and project-led presentation.',
-    contributions: ['Responsive portfolio layout', 'Skills and project showcase', 'GitHub and LinkedIn integration'],
-    technologies: ['React', 'TypeScript', 'Tailwind CSS'],
-    github: 'https://github.com/Abineshgiriraj/DevFolio',
-    demo: 'https://abinesh-portfolio-xi.vercel.app/',
   },
 ];
 
