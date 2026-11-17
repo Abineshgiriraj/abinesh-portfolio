@@ -4,7 +4,7 @@
 
 .portfolio {
   min-height: 100vh;
-  background: #0b1020;
+  background: radial-gradient(ellipse 60% 28% at 82% 11%, rgba(16, 185, 129, 0.10), transparent 70%), #050807;
   overflow: hidden;
 }
 
@@ -26,18 +26,18 @@
 
 .logo span,
 .section-label {
-  color: #3be8cd;
+  color: #22c55e;
 }
 
 .navbar nav {
   display: flex;
   gap: 32px;
-  color: #aab7c9;
+  color: #acc0b0;
   font-size: 14px;
 }
 
 .navbar nav a:hover {
-  color: #3be8cd;
+  color: #22c55e;
 }
 
 .hero {
@@ -52,7 +52,7 @@
 }
 
 .eyebrow {
-  color: #3be8cd;
+  color: #22c55e;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -65,8 +65,8 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #3be8cd;
-  box-shadow: 0 0 14px #3be8cd;
+  background: #22c55e;
+  box-shadow: 0 0 14px #22c55e;
 }
 
 h1,
@@ -83,12 +83,12 @@ h1 {
 }
 
 h1 span {
-  color: #3be8cd;
+  color: #22c55e;
 }
 
 .hero-description,
 .section-description {
-  color: #9caec3;
+  color: #9aafa3;
   font-size: 17px;
   line-height: 1.9;
   max-width: 590px;
@@ -108,22 +108,25 @@ h1 span {
   border-radius: 8px;
   font-size: 14px;
   font-weight: 700;
-  transition: transform .2s;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
 }
 
 .btn-primary {
-  background: #3be8cd;
-  color: #0b1020;
+  background: #22c55e;
+  color: #050807;
 }
 
 .btn-secondary {
-  border: 1px solid #344357;
+  border: 1px solid #254735;
 }
 
 .btn-primary:hover,
 .btn-secondary:hover {
   transform: translateY(-3px);
 }
+
+.btn-primary:hover { box-shadow: 0 10px 34px rgba(34, 197, 94, .18); }
+.btn-secondary:hover { border-color: #22c55e; }
 
 .hero-visual {
   position: relative;
@@ -132,15 +135,15 @@ h1 span {
 .visual-glow {
   position: absolute;
   inset: 0;
-  background: #3be8cd;
+  background: #22c55e;
   filter: blur(120px);
   opacity: .15;
 }
 
 .developer-card {
   position: relative;
-  background: #111c30;
-  border: 1px solid #2a405a;
+  background: #0c1813;
+  border: 1px solid #1d3b2b;
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 24px 80px #0005;
@@ -148,15 +151,15 @@ h1 span {
 
 .card-top {
   padding: 18px;
-  border-bottom: 1px solid #2a405a;
+  border-bottom: 1px solid #1d3b2b;
   display: flex;
   justify-content: space-between;
-  color: #8395ab;
+  color: #97ab9d;
   font-size: 12px;
 }
 
 .card-dots {
-  color: #f7b955;
+  color: #34d399;
   letter-spacing: 5px;
 }
 
@@ -165,7 +168,7 @@ h1 span {
   font-family: Consolas, monospace;
   font-size: 13px;
   line-height: 2;
-  color: #a8c4ee;
+  color: #afc6b7;
 }
 
 .code-content p {
@@ -173,11 +176,11 @@ h1 span {
 }
 
 .code-purple {
-  color: #b9a1ff;
+  color: #86efac;
 }
 
 .code-green {
-  color: #3be8cd;
+  color: #22c55e;
 }
 
 .section {
@@ -207,11 +210,11 @@ h1 span {
 }
 
 .skill {
-  background: #17243a;
-  border: 1px solid #2b4058;
+  background: #0d1c15;
+  border: 1px solid #21452f;
   padding: 12px 18px;
   border-radius: 8px;
-  color: #d7e2ed;
+  color: #d8ede0;
   font-size: 14px;
 }
 
@@ -224,24 +227,24 @@ h1 span {
 
 .project-card {
   padding: 28px;
-  background: #121e31;
-  border: 1px solid #283b53;
+  background: #0b1711;
+  border: 1px solid #1b3927;
   border-radius: 14px;
   transition: transform .3s, border-color .3s;
 }
 
 .project-card:hover {
   transform: translateY(-7px);
-  border-color: #3be8cd;
+  border-color: #22c55e;
 }
 
 .project-number {
-  color: #3be8cd;
+  color: #22c55e;
   font-size: 13px;
 }
 
 .project-category {
-  color: #8da3bc;
+  color: #94a99b;
   font-size: 12px;
   margin-top: 35px;
 }
@@ -251,7 +254,7 @@ h1 span {
 }
 
 .project-card>p:last-child {
-  color: #9caec3;
+  color: #9aafa3;
   line-height: 1.8;
   font-size: 14px;
 }
@@ -265,12 +268,12 @@ h1 span {
 }
 
 .footer {
-  border-top: 1px solid #23334a;
+  border-top: 1px solid #1c3828;
   padding: 30px 32px;
   display: flex;
   justify-content: space-between;
   gap: 15px;
-  color: #8293a9;
+  color: #8ea799;
   font-size: 13px;
 }
 
@@ -314,4 +317,10 @@ h1 span {
   .footer {
     flex-direction: column;
   }
+}
+
+/* Keyboard usability and motion preferences */
+a:focus-visible { outline: 2px solid #4ade80; outline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }

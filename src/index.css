@@ -2,8 +2,8 @@
 
 :root {
   font-family: 'DM Sans', sans-serif;
-  color: #f4f7fb;
-  background: #0b1020;
+  color: #f4fcf7;
+  background: #050807;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -31,3 +31,4 @@ button,
 a {
   -webkit-tap-highlight-color: transparent;
 }
+::selection { background: #14532d; color: #f0fdf4; }
