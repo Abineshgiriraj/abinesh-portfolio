@@ -11,6 +11,7 @@ import { SkillMarquee, CountNumber, ResumeTicket, PulseAppreciation, SectionProg
 import IntroLoader from './IntroLoader';
 import ProjectGallery from './ProjectGallery';
 import ContactForm from './ContactForm';
+import CursorTrail from './CursorTrail';
 import './CinematicPortfolio.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -136,6 +137,7 @@ function App() {
       {!introDone && <IntroLoader onFinish={finishIntro} />}
       <a href="#main-content" className="cin-skip">Skip to content</a>
       <SectionProgress />
+      {introDone && <CursorTrail />}
       <Header active={active} menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       <div className="cin-chapter-rail" aria-hidden="true"><span>{currentChapter.number}</span><span className="cin-rail-line" /><span>07</span></div>
 
@@ -182,7 +184,7 @@ function App() {
             <div className="cin-about-layout">
               <div className="cin-about-statement" data-reveal>
                 <span className="cin-big-mark" aria-hidden="true">“</span>
-                <p>I like making complex technology feel <em>useful, understandable,</em> and genuinely human.</p>
+                <p>I enjoy figuring out how things work, <em>solving problems along the way,</em> and turning ideas into something people can actually use.</p>
                 <span className="cin-signature">— {profile.name}</span>
               </div>
               <div className="cin-about-writing">
