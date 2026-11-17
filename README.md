@@ -78,3 +78,46 @@ git push origin design/cinematic-emerald-story
 - The featured graphics are purposely labeled illustrative and are not screenshots of production interfaces.
 - The résumé ticket opens an email request until a real PDF is added to `public/` and `profile.resumeUrl` is configured.
 - Confirm coding totals, certificate issuers, dates, and wording against your latest résumé before deploying.
+
+## Interactive portfolio upgrade — November 2026
+
+Branch: feature/portfolio-interactive-projects-contact
+
+### Features
+- Single AG.Dev logo with no duplicate canvas label.
+- Branded loading animation, accessible motion fallback.
+- 10 projects: four professional and six personal. DevFolio removed.
+- Click a project to view its animated original concept artwork, narrative, contributions and tech.
+- Accessible project dialog with Escape/arrow controls, external links and keyboard focus.
+- Visitor form with name, email and message fields using FormSubmit AJAX.
+- Resume ticket action renamed Unlock CV, which initiates the PDF download.
+
+### REQUIRED: Add your actual résumé PDF to the branch
+The download path is /Abinesh_G_Resume.pdf, but the file must exist in public/ before publishing.
+Download your uploaded résumé from the ChatGPT conversation, then run on your own PC:
+
+    Copy-Item "C:\path\to\Abinesh_G__Resume_(1).pdf" ".\public\Abinesh_G_Resume.pdf"
+    git add public/Abinesh_G_Resume.pdf
+    git commit -m "docs: add resume PDF"
+    git push origin feature/portfolio-interactive-projects-contact
+
+Replace the source path with the actual file path. The résumé can contain personal details; review it before publishing.
+
+### REQUIRED: Activate email delivery
+FormSubmit: https://formsubmit.co — AJAX docs: https://formsubmit.co/ajax-documentation
+The form is configured to deliver messages to 05abinesh06@gmail.com.
+Submit a test contact form, check the destination inbox and spam for FormSubmit's activation email, and confirm the endpoint. Then submit a SECOND test and verify receipt.
+Delivery cannot be considered operational until the mailbox owner has confirmed the form and successfully received a test.
+Third-party FormSubmit processes submitted messages; do not request sensitive information.
+
+### Test
+    git fetch origin
+    git switch feature/portfolio-interactive-projects-contact
+    git pull --ff-only origin feature/portfolio-interactive-projects-contact
+    npm.cmd install
+    npm.cmd run build
+    npm.cmd run lint
+    npm.cmd run dev
+
+Commit any changed package-lock.json after npm install. The existing lockfile predates the GSAP dependency update.
+Test all 10 stories, contact form, PDF link and responsive layouts before merging.
