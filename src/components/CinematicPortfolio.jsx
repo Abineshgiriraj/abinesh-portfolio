@@ -11,7 +11,7 @@ import { SkillMarquee, CountNumber, ResumeTicket, PulseAppreciation, SectionProg
 import IntroLoader from './IntroLoader';
 import ProjectGallery from './ProjectGallery';
 import ContactForm from './ContactForm';
-import CursorTrail from './CursorTrail';
+import PortfolioGlowCursor from './PortfolioGlowCursor';
 import './CinematicPortfolio.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -137,7 +137,7 @@ function App() {
       {!introDone && <IntroLoader onFinish={finishIntro} />}
       <a href="#main-content" className="cin-skip">Skip to content</a>
       <SectionProgress />
-      {introDone && <CursorTrail />}
+      {introDone && <PortfolioGlowCursor />}
       <Header active={active} menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       <div className="cin-chapter-rail" aria-hidden="true"><span>{currentChapter.number}</span><span className="cin-rail-line" /><span>07</span></div>
 
