@@ -1,0 +1,12 @@
+.portfolio-error-screen{min-height:100dvh;background:radial-gradient(circle at 70% 30%,#194329,#06110b 65%);color:#eafff0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:20px;padding:clamp(25px,8vw,120px);font-family:'Space Grotesk',sans-serif}
+.portfolio-error-brand{font-size:30px;font-weight:800;letter-spacing:-.05em}
+.portfolio-error-brand span{color:#73efa0}
+.portfolio-error-screen h1{max-width:780px;font-size:clamp(37px,6.5vw,85px);line-height:1.1;letter-spacing:-.065em;margin:16px 0 0}
+.portfolio-error-screen p{max-width:660px;font-size:17px;color:#b0cbbb;line-height:1.7}
+.portfolio-error-diagnostic{max-width:min(100%,850px);white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.65 monospace;color:#f5cbbd;background:#251812;border:1px solid #694937;border-radius:10px;padding:15px}
+.portfolio-error-actions{display:flex;flex-wrap:wrap;gap:12px}
+.portfolio-error-actions>*{border:1px solid #66d58d;background:#12552e;color:#edfff1;padding:14px 21px;border-radius:100px;font:600 13px 'Space Grotesk',sans-serif;cursor:pointer}
+.portfolio-error-actions a{background:transparent}
+.portfolio-beyond-fallback{padding:90px 0;background:#0a2113;border-block:1px solid #417851}
+.portfolio-beyond-fallback h2{font-size:clamp(28px,5vw,56px);color:#f2fff5;margin:0 0 15px}
+.portfolio-beyond-fallback p{color:#afd0b9;line-height:1.8}

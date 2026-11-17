@@ -22,8 +22,13 @@ export default function ContactForm({ destination }) {
         body: JSON.stringify(payload),
       });
       const result = await response.json();
+      const message = typeof result.message === 'string' ? result.message : '';
+      if (/needs? activation|activate form|activate your form|activation email/i.test(message)) {
+        setStatus('activation');
+        return;
+      }
       if (!response.ok || result.success === false || result.success === 'false') {
-        throw new Error(typeof result.message === 'string' ? result.message : 'Submission was not accepted.');
+        throw new Error(message || 'Submission was not accepted.');
       }
       setStatus('sent');
       form.reset();
@@ -60,7 +65,10 @@ export default function ContactForm({ destination }) {
       <button type="submit" className="ag-contact-submit" disabled={status === 'sending'}>
         {status === 'sending' ? 'Sending message…' : 'Send your message'} <span aria-hidden="true">↗</span>
       </button>
-      {status === 'sent' && <p role="status" className="ag-contact-success">Your message was accepted. Delivery to my inbox requires the form's first-time email activation.</p>}
+      {status === 'sent' && <p role="status" className="ag-contact-success">Your message was accepted by the form service. Please verify it arrived in my inbox.</p>}
+      {status === 'activation' && <div role="alert" className="ag-contact-error">
+        <strong>Email activation required.</strong> FormSubmit has sent an activation email to my Gmail account. I must open that email, click <strong>Activate Form</strong>, then test the form again. Your message has not been confirmed as delivered. You can also <a href={'mailto:'+destination}>email me directly</a>.
+      </div>}
       {status === 'error' && <p role="alert" className="ag-contact-error">Could not send the message: {error}. You can also <a href={'mailto:'+destination}>email me directly</a>.</p>}
       <p className="ag-contact-note">Messages are handled by FormSubmit and forwarded to my email. Please don't include passwords or sensitive information.</p>
     </form>
