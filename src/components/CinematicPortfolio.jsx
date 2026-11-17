@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
-  profile, highlights, experience, projects, skills, education,
+  profile, highlights, experience, skills, education,
   publications, certifications, codingProfiles, strengths, languages
 } from '../data/portfolio';
 import SplitText from './animations/SplitText';
@@ -211,7 +211,7 @@ function App() {
               </div>
               <div className="cin-timeline">
                 <span className="cin-timeline-track" aria-hidden="true" /><span className="cin-timeline-progress" aria-hidden="true" />
-                {experience.map((job, i) => (
+                {experience.map((job) => (
                   <article className="cin-timeline-entry" key={job.organization} data-reveal>
                     <span className="cin-timeline-node" aria-hidden="true" />
                     <span className="cin-timeline-date">{job.period}</span>
