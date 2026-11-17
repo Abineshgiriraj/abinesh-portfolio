@@ -1,0 +1,10 @@
+.ag-cursor-trail { position:fixed; inset:0; z-index:200; pointer-events:none; opacity:0; transition:opacity .22s ease; }
+.ag-cursor-trail.ag-cursor-visible { opacity:1; }
+.ag-cursor-dot, .ag-cursor-ring { position:absolute; top:0; left:0; pointer-events:none; border-radius:50%; will-change:transform; }
+.ag-cursor-dot { width:9px; height:9px; background:#a9ffbe; box-shadow:0 0 16px #44ff86,0 0 35px #44ff8640; }
+.ag-cursor-ring { width:38px; height:38px; border:1px solid #83f5a795; background:#46ef7910; box-shadow:0 0 25px #5df48e24; transition:background .2s, border-color .2s, box-shadow .2s; }
+.ag-cursor-hover .ag-cursor-ring { background:#48f48a24; border-color:#9affb8; box-shadow:0 0 30px #56f79645, inset 0 0 13px #5cf68c25; }
+.ag-cursor-hover .ag-cursor-dot { background:#ffffff; box-shadow:0 0 18px #78ffab; }
+.ag-cursor-text .ag-cursor-ring { background:transparent; border-color:#64c98a88; }
+.ag-cursor-click .ag-cursor-ring { border-color:#fff; background:#afffc32f; }
+@media(hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) { .ag-cursor-trail { display:none !important; } }
