@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
-  profile, highlights, experience, skills, education, languages
+  profile, highlights, experience, skills, education, strengths, languages
 } from '../data/portfolio';
 import SplitText from './animations/SplitText';
 import ProfileCard from './animations/ProfileCard';
