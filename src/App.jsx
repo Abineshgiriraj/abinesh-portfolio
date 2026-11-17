@@ -1,197 +1,304 @@
-
+import { useState } from 'react';
+import {
+  profile, highlights, experience, projects, skills, education,
+  publications, certifications, codingProfiles, strengths, languages,
+} from './data/portfolio';
+import SplitText from './components/animations/SplitText';
+import ProfileCard from './components/animations/ProfileCard';
+import EmeraldWaves from './components/animations/EmeraldWaves';
 import './App.css';
 
-const skills = [
-  'React.js',
-  'JavaScript',
-  'Python',
-  'PHP',
-  'Django',
-  'MySQL',
-  'AI / ML',
+const navigation = [
+  { label: 'About', href: '#about' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Contact', href: '#contact' },
 ];
 
-const projects = [
-  {
-    number: '01',
-    name: 'SkyPad IDE',
-    category: 'Full Stack Development',
-    description:
-      'A collaborative coding platform for real-time editing, debugging, and programming practice.',
-  },
-  {
-    number: '02',
-    name: 'Vehicle Tracking & GIS',
-    category: 'Professional Project',
-    description:
-      'Vehicle monitoring and analytics with GPS telemetry, interactive maps, and trip history.',
-  },
-  {
-    number: '03',
-    name: 'CCTV AI Detection',
-    category: 'AI / Computer Vision',
-    description:
-      'Video analytics and event detection using computer vision for monitoring applications.',
-  },
-];
+function SectionIntro({ index, eyebrow, title, description }) {
+  return (
+    <div className="section-intro">
+      <p className="section-label">{index} / {eyebrow}</p>
+      <h2>{title}</h2>
+      {description && <p className="section-description">{description}</p>}
+    </div>
+  );
+}
+
+function ExternalLink({ href, children, className = '' }) {
+  if (!href) return null;
+  return (
+    <a className={className} href={href} target="_blank" rel="noopener noreferrer">
+      {children} <span aria-hidden="true">↗</span>
+    </a>
+  );
+}
+
+function ProjectCard({ project, number }) {
+  return (
+    <article className="project-card complete-project-card">
+      <div className="project-card-header">
+        <span className="project-number">{String(number).padStart(2, '0')}</span>
+        <span className="project-kind">{project.category}</span>
+      </div>
+      <p className="project-category">{project.type}</p>
+      <h3>{project.title}</h3>
+      <p className="project-summary">{project.description}</p>
+      <h4>Key contributions</h4>
+      <ul className="contributions">
+        {project.contributions.map((item) => <li key={item}>{item}</li>)}
+      </ul>
+      <div className="project-technologies">
+        {project.technologies.map((item) => <span key={item}>{item}</span>)}
+      </div>
+      {(project.github || project.demo) && (
+        <div className="project-links">
+          <ExternalLink href={project.github}>GitHub</ExternalLink>
+          <ExternalLink href={project.demo}>Live project</ExternalLink>
+        </div>
+      )}
+      {project.category === 'Professional' && (
+        <p className="project-confidential">Professional work · Public overview only</p>
+      )}
+    </article>
+  );
+}
 
 function App() {
+  const [projectFilter, setProjectFilter] = useState('All');
+  const filteredProjects = projectFilter === 'All'
+    ? projects
+    : projects.filter((project) => project.category === projectFilter);
+
   return (
     <div className="portfolio">
-      <header className="navbar">
-        <a className="logo" href="#home">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+
+      <header className="navbar" id="home">
+        <a className="logo" href="#home" aria-label="Abinesh portfolio homepage">
           ABINESH<span>.</span>
         </a>
-
         <nav aria-label="Main navigation">
-          <a href="#about">About</a>
-          <a href="#journey">Journey</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
+          {navigation.map((item) => (
+            <a key={item.href} href={item.href}>{item.label}</a>
+          ))}
         </nav>
+        <a className="nav-contact" href={'mailto:' + profile.email}>Let's talk ↗</a>
       </header>
 
-      <main>
-        <section className="hero" id="home">
-          <div className="hero-content hero-entrance">
-            <p className="eyebrow"><span className="status-dot" aria-hidden="true"></span>JUNIOR SOFTWARE DEVELOPER</p>
-            <p className="hero-overline">Hi, I'm Abinesh G.</p>
-
-            <h1>
-              From curiosity
+      <main id="main-content">
+        <section className="hero motion-hero" aria-labelledby="hero-title">
+          <EmeraldWaves />
+          <div className="hero-content motion-hero-content">
+            <p className="eyebrow"><span className="status-dot" aria-hidden="true" />{profile.role.toUpperCase()}</p>
+            <p className="hero-overline">Hello, I'm {profile.name}.</p>
+            <h1 id="hero-title" className="motion-headline">
+              <SplitText
+                text="Building software."
+                tag="span"
+                className="headline-line"
+                color="#f4fcf7"
+                splitType="words"
+                delay={110}
+                duration={0.9}
+                effect="rise"
+                trigger="load"
+                textAlign="left"
+              />
               <br />
-              to <span>real-world impact.</span>
+              <SplitText
+                text="Solving real problems."
+                tag="span"
+                className="headline-line"
+                color="#4ade80"
+                splitType="words"
+                delay={115}
+                duration={1}
+                effect="rise"
+                trigger="load"
+                textAlign="left"
+              />
             </h1>
-
-            <p className="hero-description">
-              I turn ideas into working software. With a foundation in
-              Artificial Intelligence and Data Science, I build web applications,
-              APIs, intelligent systems, and practical solutions to real problems.
-            </p>
-
-            <p className="hero-current">
-              <span className="hero-current-dot" aria-hidden="true"></span>
-              Currently building at <strong>Ascent E-Digit Solutions</strong>
-            </p>
-
+            <p className="hero-description">{profile.shortIntro}</p>
+            <p className="hero-current"><span className="hero-current-dot" aria-hidden="true" />Currently working at <strong>Ascent E-Digit Solutions</strong></p>
             <div className="hero-actions">
-              <a className="btn-primary" href="#journey">Explore My Journey ↗</a>
-              <a className="btn-secondary" href="#projects">See My Work</a>
+              <a className="btn-primary" href="#projects">Explore my work ↗</a>
+              <a className="btn-secondary" href="#about">My story</a>
             </div>
-            <div className="hero-socials" aria-label="Social links">
-              <a href="https://github.com/Abineshgiriraj" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              <a href="https://www.linkedin.com/in/abinesh-giriraj-429279265/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-              <a href="mailto:05abinesh06@gmail.com">Email ↗</a>
+            <div className="hero-socials">
+              <ExternalLink href={profile.github}>GitHub</ExternalLink>
+              <ExternalLink href={profile.linkedin}>LinkedIn</ExternalLink>
+              <a href={'mailto:' + profile.email}>Email ↗</a>
+              {profile.resumeUrl && <a href={profile.resumeUrl} download>Download résumé ↓</a>}
             </div>
           </div>
-
-          <div className="hero-visual hero-portrait-wrap">
-            <div className="portrait-orbit" aria-hidden="true"></div>
-            <figure className="portrait-frame">
-              <img
-                className="profile-photo"
-                src="/Profile.png"
-                alt="Portrait of Abinesh G"
-                fetchPriority="high"
-              />
-              <figcaption className="portrait-caption">
-                <span>ABINESH G</span>
-                <span>DEVELOPER / PROBLEM SOLVER</span>
-              </figcaption>
-            </figure>
+          <div className="hero-visual motion-profile-wrap">
+            <div className="portrait-orbit" aria-hidden="true" />
+            <ProfileCard
+              avatarUrl={profile.portrait}
+              name={profile.name}
+              title="Software Developer · AI & Web"
+              handle="Abineshgiriraj"
+              showUserInfo={false}
+              theme="dark"
+              backdropColor="#102017"
+              holo={0.18}
+              glare={0.25}
+              enableTilt
+              tiltStrength={5}
+              parallax={3}
+              enableMobileTilt={false}
+              intro={false}
+              className="emerald-profile-card"
+            />
             <div className="portrait-tag">Code <span>×</span> Intelligence <span>×</span> Impact</div>
           </div>
         </section>
 
-        <section className="section" id="about">
-          <p className="section-label">01 / ABOUT</p>
-          <h2>Engineering meets curiosity.</h2>
-          <p className="section-description">
-            My interest in technology began with learning how code can solve
-            everyday challenges. Studying Artificial Intelligence and Data
-            Science gave me the foundation to experiment, build and keep learning.
-            Today, I apply that curiosity to real applications involving web
-            development, databases, APIs, AI and GIS.
-          </p>
-
-          <div className="skills">
-            {skills.map((skill) => (
-              <span className="skill" key={skill}>{skill}</span>
+        <section className="highlights-section" aria-label="Professional highlights">
+          <div className="highlights-grid">
+            {highlights.map((item) => (
+              <div key={item.label} className="highlight">
+                <strong>{item.value}</strong><span>{item.label}</span>
+              </div>
             ))}
           </div>
         </section>
 
-        <section className="section journey-section" id="journey">
-          <p className="section-label">02 / MY JOURNEY</p>
-          <h2>Learning. Building. Growing.</h2>
-          <p className="section-description">
-            Every stage taught me something different: the fundamentals,
-            how to experiment, and how to deliver software that people use.
-          </p>
-
-          <div className="journey-list">
-            <article className="journey-item">
-              <span className="journey-date">2022 — 2026</span>
-              <div>
-                <p className="journey-type">THE FOUNDATION</p>
-                <h3>B.Tech in Artificial Intelligence &amp; Data Science</h3>
-                <p>At KIT, I developed my programming foundations and explored
-                  how data, algorithms, and software work together.</p>
-              </div>
-            </article>
-            <article className="journey-item">
-              <span className="journey-date">JULY 2024</span>
-              <div>
-                <p className="journey-type">FIRST INDUSTRY EXPOSURE</p>
-                <h3>AI with Python Intern · Live Stream Technologies</h3>
-                <p>I worked with Python-based AI models and gained exposure
-                  to image processing, chatbots, and prediction systems.</p>
-              </div>
-            </article>
-            <article className="journey-item">
-              <span className="journey-date">MAY 2026 — PRESENT</span>
-              <div>
-                <p className="journey-type">BUILDING FOR REAL USERS</p>
-                <h3>Junior Software Developer · Ascent E-Digit Solutions</h3>
-                <p>I'm contributing to applications involving CCTV video analytics,
-                  vehicle tracking and GIS, APIs, reporting, and AI-powered solutions.</p>
-              </div>
-            </article>
+        <section className="section" id="about">
+          <SectionIntro index="01" eyebrow="ABOUT ME" title="The story behind the code." description="Curious about how things work. Motivated by building solutions that matter." />
+          <div className="about-grid">
+            <div className="about-copy">
+              {profile.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+            <div className="about-aside">
+              <p className="small-label">A LITTLE MORE ABOUT ME</p>
+              <h3>What drives me</h3>
+              <div className="tag-cloud">{strengths.map((item) => <span key={item}>{item}</span>)}</div>
+              <p className="small-label aside-label">LANGUAGES</p>
+              <p>{languages.join(' · ')}</p>
+              <p className="small-label aside-label">BASED IN</p>
+              <p>{profile.location}</p>
+            </div>
           </div>
         </section>
 
-        <section className="section" id="projects">
-          <p className="section-label">03 / SELECTED WORK</p>
-          <h2>Things I've built.</h2>
-
-          <div className="project-grid">
-            {projects.map((project) => (
-              <article className="project-card" key={project.number}>
-                <span className="project-number">{project.number}</span>
-                <p className="project-category">{project.category}</p>
-                <h3>{project.name}</h3>
-                <p>{project.description}</p>
+        <section className="section" id="experience">
+          <SectionIntro index="02" eyebrow="EXPERIENCE" title="From learning to shipping." description="My professional experience and the work that shaped how I build software." />
+          <div className="experience-list">
+            {experience.map((job) => (
+              <article className="experience-card" key={job.organization}>
+                <div className="experience-meta">
+                  <span className="experience-badge">{job.kind}</span>
+                  <span>{job.period}</span><span>{job.location}</span>
+                </div>
+                <div>
+                  <h3>{job.role}</h3>
+                  <p className="experience-company">{job.organization}</p>
+                  <p>{job.summary}</p>
+                  <ul className="detail-list">{job.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+                  <div className="tag-cloud compact">{job.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div>
+                </div>
               </article>
             ))}
           </div>
         </section>
 
+        <section className="section" id="projects">
+          <SectionIntro index="03" eyebrow="PROJECTS" title="Work I'm proud of." description="Professional contributions and personal experiments across full-stack development, AI, security, and data." />
+          <div className="project-filters" role="group" aria-label="Filter projects">
+            {['All', 'Professional', 'Personal'].map((filter) => (
+              <button key={filter} type="button" aria-pressed={projectFilter === filter} className={projectFilter === filter ? 'filter-active' : ''} onClick={() => setProjectFilter(filter)}>
+                {filter} <span>{filter === 'All' ? projects.length : projects.filter((item) => item.category === filter).length}</span>
+              </button>
+            ))}
+          </div>
+          <div className="project-grid">
+            {filteredProjects.map((project) => (
+              <ProjectCard key={project.title} project={project} number={projects.indexOf(project) + 1} />
+            ))}
+          </div>
+          <p className="section-note">Some workplace projects are confidential, so I've described my contributions without linking to private code or internal deployments.</p>
+        </section>
+
+        <section className="section" id="skills">
+          <SectionIntro index="04" eyebrow="SKILLS" title="My technical toolkit." description="Technologies I've used across professional assignments, internships, academic work, and personal projects." />
+          <div className="skill-grid">
+            {skills.map((group) => (
+              <article className="skill-card" key={group.title}>
+                <h3>{group.title}</h3>
+                <div className="tag-cloud">{group.items.map((item) => <span key={item}>{item}</span>)}</div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="section" id="education">
+          <SectionIntro index="05" eyebrow="EDUCATION" title="Where it began." />
+          <div className="education-list">
+            {education.map((item) => (
+              <article className="education-card" key={item.degree}>
+                <div><span className="journey-date">{item.period}</span><h3>{item.degree}</h3><p>{item.institution}</p></div>
+                <span className="education-detail">{item.detail}</span>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="section" id="research">
+          <SectionIntro index="06" eyebrow="RESEARCH" title="Making communication more accessible." />
+          {publications.map((paper) => (
+            <article className="publication-card" key={paper.title}>
+              <p className="small-label">{paper.venue} · {paper.year}</p>
+              <h3>{paper.title}</h3>
+              <p>{paper.description}</p>
+              <ExternalLink href={paper.url} className="text-link">View publication</ExternalLink>
+            </article>
+          ))}
+        </section>
+
+        <section className="section" id="certifications">
+          <SectionIntro index="07" eyebrow="CERTIFICATIONS" title="Always learning." />
+          <div className="cert-grid">
+            {certifications.map((cert) => (
+              <article className="cert-card" key={cert.title}>
+                <span aria-hidden="true" className="cert-icon">✳</span>
+                <div><h3>{cert.title}</h3><p>{cert.issuer}</p></div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="section" id="coding">
+          <SectionIntro index="08" eyebrow="CODING & PROBLEM SOLVING" title="Practice makes progress." description="Competitive programming and problem-solving platforms I've used along the way." />
+          <div className="coding-grid">
+            {codingProfiles.map((site) => (
+              <article className="coding-card" key={site.name}>
+                <span className="small-label">{site.name}</span>
+                <strong>{site.count}</strong>
+                <p>Problems solved</p>
+                <ExternalLink href={site.url} className="text-link">View profile</ExternalLink>
+              </article>
+            ))}
+          </div>
+          <p className="section-note">Counts are from my earlier résumé and are not live totals.</p>
+        </section>
+
         <section className="section contact-section" id="contact">
-          <p className="section-label">04 / CONTACT</p>
-          <h2>Let's build something meaningful.</h2>
-          <p className="section-description">
-            Interested in collaborating or discussing an opportunity?
-            I'd love to connect.
-          </p>
-          <a className="btn-primary" href="mailto:05abinesh06@gmail.com">
-            Get in Touch ↗
-          </a>
+          <SectionIntro index="09" eyebrow="CONTACT" title="Let's build something meaningful." description="Have an opportunity, a collaboration idea, or a question about my work? I'd love to hear from you." />
+          <div className="contact-actions">
+            <a className="btn-primary" href={'mailto:' + profile.email}>Send me an email ↗</a>
+            <ExternalLink href={profile.linkedin} className="btn-secondary">Connect on LinkedIn</ExternalLink>
+            <ExternalLink href={profile.github} className="btn-secondary">Explore GitHub</ExternalLink>
+          </div>
+          <p className="contact-email">{profile.email}</p>
         </section>
       </main>
-
       <footer className="footer">
         <span>© {new Date().getFullYear()} Abinesh G</span>
-        <span>Designed & built with React</span>
+        <span>Built with React · Content-first, design in progress</span>
+        <a href="#home">Back to top ↑</a>
       </footer>
     </div>
   );
