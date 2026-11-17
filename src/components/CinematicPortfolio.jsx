@@ -11,6 +11,7 @@ import { SkillMarquee, CountNumber, ResumeTicket, PulseAppreciation, SectionProg
 import IntroLoader from './IntroLoader';
 import ProjectGallery from './ProjectGallery';
 import ContactForm from './ContactForm';
+import BeyondEditor from './BeyondEditor';
 import PortfolioGlowCursor from './PortfolioGlowCursor';
 import './CinematicPortfolio.css';
 
@@ -267,26 +268,7 @@ function App() {
           </div>
         </section>
 
-        <section id="beyond" className="cin-section cin-beyond">
-          <div className="cin-container">
-            <SectionLabel number="05" category="BEYOND THE EDITOR" title={<>Learning never <span className="cin-accent">really stops.</span></>} description="Academic foundations, research, certifications, and the habit of practicing." />
-            <div className="cin-beyond-grid">
-              <div className="cin-beyond-education" data-reveal>
-                <span className="cin-overline">EDUCATION</span>
-                {education.map(item => <article key={item.degree}><span>{item.period}</span><h3>{item.degree}</h3><p>{item.institution}</p><small>{item.detail}</small></article>)}
-              </div>
-              <div className="cin-beyond-research" data-reveal>
-                <span className="cin-overline">RESEARCH / IEEE XPLORE</span><span className="cin-research-star" aria-hidden="true">✳</span>
-                {publications.map(item => <div key={item.title}><h3>{item.title}</h3><p>{item.description}</p><span>{item.venue} · {item.year}</span><LinkOut href={item.url} className="cin-plain-link">Read the publication</LinkOut></div>)}
-              </div>
-            </div>
-            <div className="cin-secondary-head" data-reveal><span className="cin-overline">CONTINUOUS LEARNING</span><h3>Certifications <em>&amp; coursework.</em></h3></div>
-            <div className="cin-cert-grid">{certifications.map((cert,i) => <article className="cin-cert" key={cert.title} data-reveal><span>{String(i+1).padStart(2,'0')}</span><div><h4>{cert.title}</h4><p>{cert.issuer}</p></div><i aria-hidden="true">✳</i></article>)}</div>
-            <div className="cin-secondary-head cin-coding-heading" data-reveal><span className="cin-overline">PRACTICE &amp; PROGRESS</span><h3>Problem solving <em>by doing.</em></h3></div>
-            <div className="cin-coding-grid">{codingProfiles.map(site => <LinkOut href={site.url} className="cin-coding-card" key={site.name}><span>{site.name}</span><strong><CountNumber text={site.count} /></strong><small>Problems solved · résumé figures</small><span className="cin-coding-arrow">View profile ↗</span></LinkOut>)}</div>
-            <p className="cin-data-note">Coding totals reflect an earlier résumé, not live platform statistics. Please verify certificate details before publishing.</p>
-          </div>
-        </section>
+        <BeyondEditor />
 
         <section id="contact" className="cin-section cin-contact">
           <div className="cin-contact-light" aria-hidden="true" />
