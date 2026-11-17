@@ -12,11 +12,10 @@ export default function ProjectStoryModal({ project, index, count, onClose, onCh
     opener.current = document.activeElement;
     const previousOverflow = document.body.style.overflow;
     if (!dialog) return;
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
     document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = previousOverflow;
-      if (dialog.open) dialog.close();
       if (opener.current && document.contains(opener.current)) opener.current.focus();
     };
   }, []);
