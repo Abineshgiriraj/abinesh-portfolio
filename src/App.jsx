@@ -6,6 +6,10 @@ import {
 import SplitText from './components/animations/SplitText';
 import ProfileCard from './components/animations/ProfileCard';
 import EmeraldWaves from './components/animations/EmeraldWaves';
+import SpotlightCard from './components/animations/SpotlightCard';
+import AnimatedContent from './components/animations/AnimatedContent';
+import TechText from './components/animations/TechText';
+import { Reveal, CursorGlow, CountNumber, SkillMarquee, ResumeTicket, PulseAppreciation, SectionProgress } from './components/animations/MotionExtras';
 import './App.css';
 
 const navigation = [
@@ -18,11 +22,11 @@ const navigation = [
 
 function SectionIntro({ index, eyebrow, title, description }) {
   return (
-    <div className="section-intro">
+    <Reveal className="section-intro">
       <p className="section-label">{index} / {eyebrow}</p>
       <h2>{title}</h2>
       {description && <p className="section-description">{description}</p>}
-    </div>
+    </Reveal>
   );
 }
 
@@ -37,7 +41,7 @@ function ExternalLink({ href, children, className = '' }) {
 
 function ProjectCard({ project, number }) {
   return (
-    <article className="project-card complete-project-card">
+    <SpotlightCard className="project-card complete-project-card" theme="dark" spotlightColor="#4ade80" intensity={0.12} borderGlow={0.8} spotlightSize={320} role="article">
       <div className="project-card-header">
         <span className="project-number">{String(number).padStart(2, '0')}</span>
         <span className="project-kind">{project.category}</span>
@@ -61,7 +65,7 @@ function ProjectCard({ project, number }) {
       {project.category === 'Professional' && (
         <p className="project-confidential">Professional work · Public overview only</p>
       )}
-    </article>
+    </SpotlightCard>
   );
 }
 
@@ -73,11 +77,14 @@ function App() {
 
   return (
     <div className="portfolio">
+      <SectionProgress />
+      <CursorGlow />
       <a className="skip-link" href="#main-content">Skip to content</a>
 
       <header className="navbar" id="home">
         <a className="logo" href="#home" aria-label="Abinesh portfolio homepage">
-          ABINESH<span>.</span>
+          <span className="logo-fallback">ABINESH<span>.</span></span>
+          <TechText text="ABINESH." fontSize={31} fontWeight={800} color="#e9fff0" accentColor="#4ade80" intro="none" guides={false} draggable={false} selection={false} specks={8} className="navbar-tech-text" />
         </a>
         <nav aria-label="Main navigation">
           {navigation.map((item) => (
@@ -158,10 +165,10 @@ function App() {
 
         <section className="highlights-section" aria-label="Professional highlights">
           <div className="highlights-grid">
-            {highlights.map((item) => (
-              <div key={item.label} className="highlight">
-                <strong>{item.value}</strong><span>{item.label}</span>
-              </div>
+            {highlights.map((item, index) => (
+              <Reveal key={item.label} className="highlight" delay={index * 90}>
+                <strong><CountNumber text={item.value} /></strong><span>{item.label}</span>
+              </Reveal>
             ))}
           </div>
         </section>
@@ -169,10 +176,10 @@ function App() {
         <section className="section" id="about">
           <SectionIntro index="01" eyebrow="ABOUT ME" title="The story behind the code." description="Curious about how things work. Motivated by building solutions that matter." />
           <div className="about-grid">
-            <div className="about-copy">
+            <AnimatedContent className="about-copy" distance={30} duration={0.9} threshold={0.08} initialOpacity={0.5}>
               {profile.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            </div>
-            <div className="about-aside">
+            </AnimatedContent>
+            <Reveal className="about-aside" delay={110}>
               <p className="small-label">A LITTLE MORE ABOUT ME</p>
               <h3>What drives me</h3>
               <div className="tag-cloud">{strengths.map((item) => <span key={item}>{item}</span>)}</div>
@@ -180,7 +187,7 @@ function App() {
               <p>{languages.join(' · ')}</p>
               <p className="small-label aside-label">BASED IN</p>
               <p>{profile.location}</p>
-            </div>
+            </Reveal>
           </div>
         </section>
 
@@ -188,7 +195,7 @@ function App() {
           <SectionIntro index="02" eyebrow="EXPERIENCE" title="From learning to shipping." description="My professional experience and the work that shaped how I build software." />
           <div className="experience-list">
             {experience.map((job) => (
-              <article className="experience-card" key={job.organization}>
+              <Reveal className="experience-card" key={job.organization}>
                 <div className="experience-meta">
                   <span className="experience-badge">{job.kind}</span>
                   <span>{job.period}</span><span>{job.location}</span>
@@ -200,7 +207,7 @@ function App() {
                   <ul className="detail-list">{job.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
                   <div className="tag-cloud compact">{job.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div>
                 </div>
-              </article>
+              </Reveal>
             ))}
           </div>
         </section>
@@ -226,22 +233,23 @@ function App() {
           <SectionIntro index="04" eyebrow="SKILLS" title="My technical toolkit." description="Technologies I've used across professional assignments, internships, academic work, and personal projects." />
           <div className="skill-grid">
             {skills.map((group) => (
-              <article className="skill-card" key={group.title}>
+              <Reveal className="skill-card" key={group.title}>
                 <h3>{group.title}</h3>
                 <div className="tag-cloud">{group.items.map((item) => <span key={item}>{item}</span>)}</div>
-              </article>
+              </Reveal>
             ))}
           </div>
+          <SkillMarquee items={skills.flatMap(group => group.items)} />
         </section>
 
         <section className="section" id="education">
           <SectionIntro index="05" eyebrow="EDUCATION" title="Where it began." />
           <div className="education-list">
             {education.map((item) => (
-              <article className="education-card" key={item.degree}>
+              <Reveal className="education-card" key={item.degree}>
                 <div><span className="journey-date">{item.period}</span><h3>{item.degree}</h3><p>{item.institution}</p></div>
                 <span className="education-detail">{item.detail}</span>
-              </article>
+              </Reveal>
             ))}
           </div>
         </section>
@@ -262,10 +270,10 @@ function App() {
           <SectionIntro index="07" eyebrow="CERTIFICATIONS" title="Always learning." />
           <div className="cert-grid">
             {certifications.map((cert) => (
-              <article className="cert-card" key={cert.title}>
+              <Reveal className="cert-card" key={cert.title}>
                 <span aria-hidden="true" className="cert-icon">✳</span>
                 <div><h3>{cert.title}</h3><p>{cert.issuer}</p></div>
-              </article>
+              </Reveal>
             ))}
           </div>
         </section>
@@ -274,12 +282,12 @@ function App() {
           <SectionIntro index="08" eyebrow="CODING & PROBLEM SOLVING" title="Practice makes progress." description="Competitive programming and problem-solving platforms I've used along the way." />
           <div className="coding-grid">
             {codingProfiles.map((site) => (
-              <article className="coding-card" key={site.name}>
+              <Reveal className="coding-card" key={site.name}>
                 <span className="small-label">{site.name}</span>
-                <strong>{site.count}</strong>
+                <strong><CountNumber text={site.count} /></strong>
                 <p>Problems solved</p>
                 <ExternalLink href={site.url} className="text-link">View profile</ExternalLink>
-              </article>
+              </Reveal>
             ))}
           </div>
           <p className="section-note">Counts are from my earlier résumé and are not live totals.</p>
@@ -293,6 +301,8 @@ function App() {
             <ExternalLink href={profile.github} className="btn-secondary">Explore GitHub</ExternalLink>
           </div>
           <p className="contact-email">{profile.email}</p>
+          <ResumeTicket resumeUrl={profile.resumeUrl} email={profile.email} />
+          <div className="appreciation-row"><PulseAppreciation /></div>
         </section>
       </main>
       <footer className="footer">
