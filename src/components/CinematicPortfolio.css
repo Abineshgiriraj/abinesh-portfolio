@@ -377,3 +377,23 @@
  .cin-person-card .profile-card__body{transform:none!important}
  .cin-hero .cin-portrait-stage{transform:none!important}
 }
+
+/* AG.Dev refinements */
+.cin-header .cin-brand{min-width:150px;width:150px;height:59px;flex:0 0 150px;display:flex;align-items:center;overflow:visible}
+.cin-brand-name{font:800 clamp(26px,2.3vw,38px)/1 'Space Grotesk',sans-serif;letter-spacing:-.075em;color:#f0fff4;white-space:nowrap;transition:letter-spacing .3s,color .3s;text-shadow:0 0 0 transparent}
+.cin-brand-name>span,.cin-footer-brand>span{color:#6ff5a0}
+.cin-brand:hover .cin-brand-name{letter-spacing:-.045em;color:#baffd0;text-shadow:0 0 22px #6efd9965}
+.cin-footer .cin-footer-brand{font-size:29px;letter-spacing:-.055em}
+.cin-contact-redesign{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(30px,5vw,80px);align-items:start}
+.cin-contact-overview{padding-top:22px}
+.cin-contact-overview .cin-contact-lede{font-size:clamp(21px,2.4vw,33px);line-height:1.5}
+.cin-resume-band{display:grid;grid-template-columns:1fr minmax(0,1.1fr);gap:clamp(25px,4vw,70px);border-top:1px solid #3a7650;padding-top:60px;margin-top:105px;align-items:start}
+.cin-resume-band h3{font:600 clamp(36px,4.1vw,60px)/1.08 'Space Grotesk',sans-serif;letter-spacing:-.07em;margin:20px 0}
+.cin-resume-band h3 em{font-style:normal;color:#68ee9b}
+.cin-resume-band p{font-size:14px;line-height:1.8;color:#abc4b0;max-width:450px}
+.cin-resume-interaction .motion-ticket{margin:0;width:100%;max-width:100%;box-shadow:0 10px 60px #0006}
+.cin-resume-direct{display:inline-flex;margin-top:19px;font:600 13px 'Space Grotesk',sans-serif;color:#a8ffbe;text-decoration:underline;text-underline-offset:6px}
+.cin-contact-heart{display:flex;justify-content:center;margin-top:75px}
+.cin-projects .cin-section-heading{max-width:1040px}
+@media(max-width:1100px){.cin-contact-redesign,.cin-resume-band{grid-template-columns:1fr}.cin-contact-overview{padding-top:0}.cin-contact-overview .cin-contact-lede{max-width:680px}.cin-contact-redesign{gap:45px}}
+@media(max-width:700px){.cin-header .cin-brand{min-width:105px;width:105px;flex-basis:105px}.cin-brand-name{font-size:27px}.cin-contact-redesign{gap:35px}.cin-resume-band{margin-top:75px;padding-top:43px}.cin-resume-interaction .motion-ticket{grid-template-columns:minmax(0,1fr) 90px}}
