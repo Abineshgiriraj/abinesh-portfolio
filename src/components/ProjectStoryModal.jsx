@@ -14,19 +14,11 @@ export default function ProjectStoryModal({ project, index, count, onClose, onCh
     if (!dialog) return;
     dialog.showModal();
     document.body.style.overflow = 'hidden';
-    const keyDown = (event) => {
-      if (event.key === 'ArrowRight') { event.preventDefault(); onChange(1); }
-      if (event.key === 'ArrowLeft') { event.preventDefault(); onChange(-1); }
-    };
-    dialog.addEventListener('keydown', keyDown);
     return () => {
-      dialog.removeEventListener('keydown', keyDown);
       document.body.style.overflow = previousOverflow;
       if (dialog.open) dialog.close();
       if (opener.current && document.contains(opener.current)) opener.current.focus();
     };
-    // Intentionally mount once per modal opening; arrow handler is routed via ref below.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Keep navigation current without remounting the open modal.
