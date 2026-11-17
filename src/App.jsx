@@ -3,6 +3,9 @@ import {
   profile, highlights, experience, projects, skills, education,
   publications, certifications, codingProfiles, strengths, languages,
 } from './data/portfolio';
+import SplitText from './components/animations/SplitText';
+import ProfileCard from './components/animations/ProfileCard';
+import EmeraldWaves from './components/animations/EmeraldWaves';
 import './App.css';
 
 const navigation = [
@@ -85,11 +88,38 @@ function App() {
       </header>
 
       <main id="main-content">
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-content hero-entrance">
+        <section className="hero motion-hero" aria-labelledby="hero-title">
+          <EmeraldWaves />
+          <div className="hero-content motion-hero-content">
             <p className="eyebrow"><span className="status-dot" aria-hidden="true" />{profile.role.toUpperCase()}</p>
             <p className="hero-overline">Hello, I'm {profile.name}.</p>
-            <h1 id="hero-title">Building software.<br /><span>Solving real problems.</span></h1>
+            <h1 id="hero-title" className="motion-headline">
+              <SplitText
+                text="Building software."
+                tag="span"
+                className="headline-line"
+                color="#f4fcf7"
+                splitType="words"
+                delay={110}
+                duration={0.9}
+                effect="rise"
+                trigger="load"
+                textAlign="left"
+              />
+              <br />
+              <SplitText
+                text="Solving real problems."
+                tag="span"
+                className="headline-line"
+                color="#4ade80"
+                splitType="words"
+                delay={115}
+                duration={1}
+                effect="rise"
+                trigger="load"
+                textAlign="left"
+              />
+            </h1>
             <p className="hero-description">{profile.shortIntro}</p>
             <p className="hero-current"><span className="hero-current-dot" aria-hidden="true" />Currently working at <strong>Ascent E-Digit Solutions</strong></p>
             <div className="hero-actions">
@@ -103,12 +133,25 @@ function App() {
               {profile.resumeUrl && <a href={profile.resumeUrl} download>Download résumé ↓</a>}
             </div>
           </div>
-          <div className="hero-visual hero-portrait-wrap">
+          <div className="hero-visual motion-profile-wrap">
             <div className="portrait-orbit" aria-hidden="true" />
-            <figure className="portrait-frame">
-              <img className="profile-photo" src={profile.portrait} alt="Portrait of Abinesh G" fetchPriority="high" />
-              <figcaption className="portrait-caption"><span>ABINESH G</span><span>DEVELOPER / PROBLEM SOLVER</span></figcaption>
-            </figure>
+            <ProfileCard
+              avatarUrl={profile.portrait}
+              name={profile.name}
+              title="Software Developer · AI & Web"
+              handle="Abineshgiriraj"
+              showUserInfo={false}
+              theme="dark"
+              backdropColor="#102017"
+              holo={0.18}
+              glare={0.25}
+              enableTilt
+              tiltStrength={5}
+              parallax={3}
+              enableMobileTilt={false}
+              intro={false}
+              className="emerald-profile-card"
+            />
             <div className="portrait-tag">Code <span>×</span> Intelligence <span>×</span> Impact</div>
           </div>
         </section>
