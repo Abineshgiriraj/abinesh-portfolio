@@ -57,7 +57,6 @@ export default function ContactForm({ destination }) {
       </div>
       <input type="hidden" name="_subject" value="New message from Abinesh G's portfolio" />
       <input type="hidden" name="_template" value="table" />
-      <input type="hidden" name="_replyto" value="" />
       <button type="submit" className="ag-contact-submit" disabled={status === 'sending'}>
         {status === 'sending' ? 'Sending message…' : 'Send your message'} <span aria-hidden="true">↗</span>
       </button>
