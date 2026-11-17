@@ -1,15 +1,16 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
-  profile, highlights, experience, projects, skills, education,
+  profile, highlights, experience, skills, education,
   publications, certifications, codingProfiles, strengths, languages
 } from '../data/portfolio';
 import SplitText from './animations/SplitText';
 import ProfileCard from './animations/ProfileCard';
-import SpotlightCard from './animations/SpotlightCard';
-import TechText from './animations/TechText';
 import { SkillMarquee, CountNumber, ResumeTicket, PulseAppreciation, SectionProgress } from './animations/MotionExtras';
+import IntroLoader from './IntroLoader';
+import ProjectGallery from './ProjectGallery';
+import ContactForm from './ContactForm';
 import './CinematicPortfolio.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -51,98 +52,11 @@ function Arrow() {
   return <span className="cin-arrow" aria-hidden="true">↗</span>;
 }
 
-function ProjectScene({ kind, title }) {
-  return (
-    <div className={'cin-project-scene scene-' + kind} role="img" aria-label={'Illustrative concept visualization for ' + title}>
-      <div className="scene-overlay-grain" />
-      <div className="scene-chrome"><span className="scene-chrome-dots">● ● ●</span><span>CONCEPT / {kind.toUpperCase()}</span><span>01 — 03</span></div>
-      {kind === 'vision' && (
-        <div className="scene-vision-stage">
-          <div className="scene-vision-grid">
-            {['CAM 01','CAM 02','CAM 03','CAM 04'].map((cam, i) => (
-              <div className={'scene-camera cam-' + i} key={cam}>
-                <span className="scene-camera-label"><i className="scene-status" />{cam}</span>
-                <span className="scene-scanline" />
-                <span className="scene-target-box"><i /><i /><i /><i /></span>
-                <span className="scene-camera-bottom">VIDEO ANALYTICS</span>
-              </div>
-            ))}
-          </div>
-          <div className="scene-vision-footer"><span>OBJECT DETECTION</span><span>TRACKING</span><span>EVENT LOGS</span></div>
-        </div>
-      )}
-      {kind === 'gis' && (
-        <div className="scene-gis-stage">
-          <div className="scene-map-grid" />
-          <svg className="scene-map-route" viewBox="0 0 660 390" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M-40 90 L220 164 L310 30 L620 115 M-10 280 L188 240 L380 320 L700 258 M128 -20 L165 410 M420 -30 L438 410" fill="none" stroke="#315448" strokeWidth="18" opacity=".5" />
-            <path d="M55 315 C130 300 120 200 220 218 S355 120 415 185 S535 168 602 80" fill="none" stroke="#57f19a" strokeWidth="4" strokeDasharray="10 11" strokeLinecap="round" />
-            <circle cx="55" cy="315" r="10" fill="#06180e" stroke="#57f19a" strokeWidth="4" />
-            <circle cx="415" cy="185" r="10" fill="#57f19a" stroke="#f4fff7" strokeWidth="4" />
-            <circle cx="602" cy="80" r="12" fill="#57f19a" stroke="#06180e" strokeWidth="5" />
-          </svg>
-          <div className="scene-map-label label-one">START / GPS</div>
-          <div className="scene-map-label label-two">TRACKING</div>
-          <div className="scene-map-location">LOCATION INTELLIGENCE <span>● LIVE MAP CONCEPT</span></div>
-        </div>
-      )}
-      {kind === 'rag' && (
-        <div className="scene-ai-stage">
-          <div className="scene-ai-header"><span className="scene-ai-orb">✳</span><div><strong>DOCUMENT INTELLIGENCE</strong><span>Retrieval · Context · Answers</span></div></div>
-          <div className="scene-ai-question">Find relevant information in these documents.</div>
-          <div className="scene-ai-response"><span className="scene-ai-response-icon">✦</span><div><b>Context retrieved</b><p>An illustrative response appears alongside supporting source references.</p><span className="scene-ai-source">SOURCE 01</span><span className="scene-ai-source">SOURCE 02</span></div></div>
-          <div className="scene-ai-input">Ask a question... <span>↗</span></div>
-        </div>
-      )}
-      <div className="scene-concept-caption">ILLUSTRATIVE VISUAL — NOT A PRODUCT SCREENSHOT</div>
-    </div>
-  );
-}
-
-function FeaturedProject({ project, index }) {
-  const kinds = ['vision','gis','rag'];
-  return (
-    <article className={'cin-featured-case case-' + index} data-case>
-      <div className="cin-case-description" data-reveal>
-        <div className="cin-case-ordinal">/ 0{index + 1} <span>{project.category.toUpperCase()} · {project.type}</span></div>
-        <h3>{project.title}</h3>
-        <p>{project.description}</p>
-        <ul className="cin-case-points">{project.contributions.map(item => <li key={item}>{item}</li>)}</ul>
-        <div className="cin-case-tags">{project.technologies.slice(0,7).map(item => <span key={item}>{item}</span>)}</div>
-        <span className="cin-case-private">Professional contribution · Public overview only</span>
-      </div>
-      <div className="cin-case-art" data-reveal>
-        <ProjectScene kind={kinds[index]} title={project.title} />
-      </div>
-    </article>
-  );
-}
-
-function ArchiveProject({ project, index }) {
-  return (
-    <SpotlightCard className="cin-archive-card" spotlightColor="#5ff59a" intensity={0.13} spotlightSize={300} borderGlow={0.7} role="article">
-      <div className="cin-archive-top"><span>{String(index + 4).padStart(2,'0')}</span><span>{project.category}</span></div>
-      <p className="cin-project-type">{project.type}</p>
-      <h4>{project.title}</h4>
-      <p className="cin-archive-description">{project.description}</p>
-      <div className="cin-archive-tech">{project.technologies.slice(0,5).map(item => <span key={item}>{item}</span>)}</div>
-      <details className="cin-project-details"><summary>What I built <span>＋</span></summary><ul>{project.contributions.map(item => <li key={item}>{item}</li>)}</ul></details>
-      <div className="cin-archive-footer">
-        {project.github && <LinkOut href={project.github}>Source code</LinkOut>}
-        {project.demo && <LinkOut href={project.demo}>Live demo</LinkOut>}
-        {!project.github && !project.demo && <span>{project.category === 'Professional' ? 'Professional work · private code' : 'Private project'}</span>}
-        <span aria-hidden="true">↗</span>
-      </div>
-    </SpotlightCard>
-  );
-}
-
 function Header({ active, menuOpen, setMenuOpen }) {
   return (
     <header className="cin-header">
-      <a className="cin-brand" href="#home" aria-label="Abinesh G, home" onClick={() => setMenuOpen(false)}>
-        <span className="cin-brand-fallback">AG<span>.</span></span>
-        <TechText text="AG." fontSize={43} fontWeight={800} color="#effff4" accentColor="#55e98c" intro="none" selection={false} draggable={false} labels={false} specks={6} className="cin-brand-tech" />
+      <a className="cin-brand" href="#home" aria-label="AG.Dev home" onClick={() => setMenuOpen(false)}>
+        <span className="cin-brand-name">AG<span>.Dev</span></span>
       </a>
       <nav className={menuOpen ? 'cin-nav is-open' : 'cin-nav'} aria-label="Primary navigation" id="cin-primary-nav">
         {navLinks.map(link => (
@@ -161,19 +75,19 @@ function Header({ active, menuOpen, setMenuOpen }) {
 function App() {
   const [active, setActive] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
-  const [projectFilter, setProjectFilter] = useState('All');
   const [skillGroup, setSkillGroup] = useState(0);
   const [introKey, setIntroKey] = useState(0);
-  const archive = useMemo(() => projects.slice(3), []);
-  const filteredArchive = archive.filter(item => projectFilter === 'All' || item.category === projectFilter);
+  const [introDone, setIntroDone] = useState(false);
+  const finishIntro = useCallback(() => setIntroDone(true), []);
 
   useEffect(() => {
+    if (!introDone) return undefined;
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
     }, { rootMargin: '-32% 0px -55% 0px', threshold: 0 });
     document.querySelectorAll('.cinematic section[id]').forEach(section => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [introDone]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -183,6 +97,7 @@ function App() {
   }, [menuOpen]);
 
   useEffect(() => {
+    if (!introDone) return undefined;
     const match = gsap.matchMedia();
     match.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
@@ -212,12 +127,13 @@ function App() {
       return () => ctx.revert();
     });
     return () => match.revert();
-  }, []);
+  }, [introDone]);
 
   const currentChapter = chapters.find(item => item.id === active) || chapters[0];
 
   return (
     <div className="cinematic">
+      {!introDone && <IntroLoader onFinish={finishIntro} />}
       <a href="#main-content" className="cin-skip">Skip to content</a>
       <SectionProgress />
       <Header active={active} menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
@@ -295,7 +211,7 @@ function App() {
               </div>
               <div className="cin-timeline">
                 <span className="cin-timeline-track" aria-hidden="true" /><span className="cin-timeline-progress" aria-hidden="true" />
-                {experience.map((job, i) => (
+                {experience.map((job) => (
                   <article className="cin-timeline-entry" key={job.organization} data-reveal>
                     <span className="cin-timeline-node" aria-hidden="true" />
                     <span className="cin-timeline-date">{job.period}</span>
@@ -323,17 +239,7 @@ function App() {
         <section id="projects" className="cin-section cin-projects">
           <div className="cin-container">
             <SectionLabel number="03" category="SELECTED WORK" title={<>Ideas, shipped <span className="cin-accent">into reality.</span></>} description="An intersection of useful software, intelligent systems, and continuous experimentation." />
-            <div className="cin-projects-lead" data-reveal><span>FEATURED PROFESSIONAL WORK</span><span>01 — 03</span></div>
-            <div className="cin-featured-list">{projects.slice(0,3).map((project,i) => <FeaturedProject project={project} index={i} key={project.title} />)}</div>
-
-            <div className="cin-archive-head" data-reveal><div><span className="cin-overline">THE FULL COLLECTION</span><h3>More things <em>I've built.</em></h3></div><p>Every project is part of the story — professional work, personal experiments, and everything in between.</p></div>
-            <div className="cin-filter-bar" role="group" aria-label="Filter project archive">
-              {['All','Professional','Personal'].map(filter => (
-                <button key={filter} type="button" aria-pressed={projectFilter === filter} className={projectFilter === filter ? 'is-active' : ''} onClick={() => setProjectFilter(filter)}>{filter}<span>{filter === 'All' ? archive.length : archive.filter(item => item.category === filter).length}</span></button>
-              ))}
-            </div>
-            <div className="cin-archive-grid">{filteredArchive.map((project) => <ArchiveProject key={project.title} project={project} index={projects.indexOf(project)} />)}</div>
-            <p className="cin-project-note">Workplace projects are described at a public-safe level. The visuals above are conceptual illustrations rather than screenshots of internal systems.</p>
+            <ProjectGallery />
           </div>
         </section>
 
@@ -384,17 +290,31 @@ function App() {
           <div className="cin-contact-light" aria-hidden="true" />
           <div className="cin-container">
             <div className="cin-contact-heading" data-reveal><span className="cin-section-index">06 <span className="tiny-dash" /> THE NEXT CHAPTER</span><p>HAVE AN IDEA?</p><h2>LET'S MAKE <span>IT REAL.</span></h2></div>
-            <div className="cin-contact-layout">
-              <div data-reveal><p className="cin-contact-lede">Whether it's a collaboration, a role, or a conversation about building better software — I'd love to connect.</p><a className="cin-contact-email" href={'mailto:' + profile.email}>{profile.email}<Arrow /></a>
+            <div className="cin-contact-redesign">
+              <div className="cin-contact-overview" data-reveal>
+                <p className="cin-contact-lede">Have an idea, an opportunity, or a question about my work? Leave your details below — I'd love to connect.</p>
+                <a className="cin-contact-email" href={'mailto:' + profile.email}>{profile.email}<Arrow /></a>
                 <div className="cin-contact-links"><LinkOut href={profile.github}>GitHub</LinkOut><LinkOut href={profile.linkedin}>LinkedIn</LinkOut></div>
               </div>
-              <div className="cin-contact-card" data-reveal><span>01 / HELLO, WORLD.</span><p>Good software starts with a good conversation.</p><ResumeTicket resumeUrl={profile.resumeUrl} email={profile.email} /><div className="cin-contact-heart"><PulseAppreciation /></div></div>
+              <ContactForm destination={profile.email} />
             </div>
+            <div className="cin-resume-band">
+              <div>
+                <span className="cin-overline">YOUR COPY / MY JOURNEY</span>
+                <h3>Take my experience <em>with you.</em></h3>
+                <p>Explore my experience, projects, and skills in the downloadable résumé.</p>
+              </div>
+              <div className="cin-resume-interaction">
+                <ResumeTicket resumeUrl={profile.resumeUrl} email={profile.email} />
+                <a className="cin-resume-direct" href={profile.resumeUrl} download="Abinesh_G_Resume.pdf">Download résumé PDF ↗</a>
+              </div>
+            </div>
+            <div className="cin-contact-heart"><PulseAppreciation /></div>
           </div>
           <div className="cin-contact-outline" aria-hidden="true">LET'S CONNECT</div>
         </section>
       </main>
-      <footer className="cin-footer"><div><a href="#home">ABINESH<span>.</span></a><p>Built with React · Designed with intention</p></div><span>© {new Date().getFullYear()} {profile.name}</span><a href="#home">BACK TO TOP ↑</a></footer>
+      <footer className="cin-footer"><div><a href="#home" className="cin-footer-brand">AG<span>.Dev</span></a><p>Built with React · Designed with intention</p></div><span>© {new Date().getFullYear()} {profile.name}</span><a href="#home">BACK TO TOP ↑</a></footer>
     </div>
   );
 }

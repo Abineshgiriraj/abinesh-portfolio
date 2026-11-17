@@ -73,15 +73,26 @@ export function SkillMarquee({items}) {
 
 export function ResumeTicket({resumeUrl,email}) {
   const [torn,setTorn]=useState(false);
+  const link=resumeUrl || 'mailto:'+email+'?subject=Resume%20Request';
+  const handleOpen=()=>{
+    setTorn(true);
+    // A real user click directly opens the supplied résumé path.
+    const anchor=document.createElement('a');
+    anchor.href=link;
+    if(resumeUrl) anchor.download='Abinesh_G_Resume.pdf';
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+  };
   return <div className={'motion-ticket' + (torn ? ' motion-ticket-torn':'')}>
     <div className="motion-ticket-main">
       <span className="ticket-eyebrow">ACCESS PASS / ABINESH G</span>
       <strong>{resumeUrl ? 'MY RÉSUMÉ':'REQUEST MY RÉSUMÉ'}</strong>
       <span>Software Development · AI / ML</span>
-      <a className="ticket-action" href={resumeUrl || 'mailto:'+email+'?subject=Resume%20Request'} {...(resumeUrl ? {download:true}:{})}>{resumeUrl ? 'Download résumé ↗':'Request by email ↗'}</a>
+      <a className="ticket-action" href={link} {...(resumeUrl ? {download:'Abinesh_G_Resume.pdf'}:{})}>{resumeUrl ? 'Download résumé ↗':'Request by email ↗'}</a>
     </div>
-    <button type="button" className="motion-ticket-stub" onClick={()=>setTorn(!torn)} aria-pressed={torn} aria-label={torn?'Reattach ticket':'Tear résumé ticket'}>
-      <span className="ticket-scissor" aria-hidden="true">✂</span><span>{torn?'REATTACH':'TEAR HERE'}</span>
+    <button type="button" className="motion-ticket-stub" onClick={handleOpen} aria-label={resumeUrl ? 'Open or download résumé' : 'Request résumé by email'}>
+      <span className="ticket-scissor" aria-hidden="true">✧</span><span>{torn?'GET IT AGAIN':'UNLOCK CV'}</span>
     </button>
   </div>;
 }

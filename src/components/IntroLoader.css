@@ -1,0 +1,22 @@
+
+.ag-loader{position:fixed;z-index:900;inset:0;display:grid;place-items:center;overflow:hidden;background:#030b06;color:#ecfff2;isolation:isolate}
+.ag-loader-grid{position:absolute;inset:0;z-index:-1;opacity:.45;background-image:linear-gradient(#20533245 1px,transparent 1px),linear-gradient(90deg,#20533245 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at center,black,transparent 72%)}
+.ag-loader-orbit{position:absolute;width:min(85vw,700px);aspect-ratio:1;border:1px solid #4fe58930;border-radius:50%;animation:ag-orbit-spin 8s linear infinite}
+.ag-loader-orbit i{position:absolute;inset:11%;border:1px dashed #60f39630;border-radius:50%;animation:ag-orbit-spin 15s linear infinite reverse}
+.ag-loader-orbit i:last-child{inset:26%;border-style:solid}
+@keyframes ag-orbit-spin{to{transform:rotate(360deg)}}
+.ag-loader-main{width:min(80vw,530px);text-align:center;position:relative}
+.ag-loader-overline{font:700 clamp(9px,1vw,12px) 'Space Grotesk',sans-serif;color:#7dda9d;letter-spacing:.18em}
+.ag-loader-title{display:flex;align-items:baseline;justify-content:center;font:800 clamp(80px,15vw,200px)/1.06 'Space Grotesk',sans-serif;letter-spacing:-.10em;margin:30px 0}
+.ag-loader-title span:first-child{animation:ag-loader-lift .85s both}
+.ag-loader-title span:last-child{font-size:.45em;color:#69f19e;animation:ag-loader-lift 1s .15s both}
+@keyframes ag-loader-lift{from{opacity:0;transform:translateY(35px) scale(.96)}to{opacity:1;transform:none}}
+.ag-loader-main p{font:500 13px 'Space Grotesk',sans-serif;letter-spacing:.06em;color:#91b79d}
+.ag-loader-dots{display:inline-block;min-width:22px;animation:ag-loader-dots 1.4s ease-in-out infinite}
+@keyframes ag-loader-dots{50%{opacity:.15}}
+.ag-loader-bar{height:3px;margin-top:35px;background:#214b31;overflow:hidden;border-radius:5px}
+.ag-loader-bar i{display:block;height:100%;background:#6dfca3;box-shadow:0 0 16px #5bf58b;transition:width .1s linear}
+.ag-loader-meta{display:flex;justify-content:space-between;margin-top:15px;color:#77bf90;font:700 10px 'Space Grotesk',sans-serif;letter-spacing:.16em}
+.ag-loader-corner{position:absolute;right:30px;bottom:30px;color:#608e6f;font:700 10px 'Space Grotesk',sans-serif;letter-spacing:.14em}
+@media(prefers-reduced-motion:reduce){.ag-loader-orbit,.ag-loader-title span,.ag-loader-dots{animation:none}.ag-loader-bar i{transition:none}}
+@media(max-width:500px){.ag-loader-main{width:86vw}.ag-loader-title{font-size:26vw}.ag-loader-corner{right:15px;bottom:15px;font-size:9px}}
