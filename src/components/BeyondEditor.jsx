@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { education, publications, certifications, codingProfiles } from '../data/portfolio';
+import { education, publications, certifications, codingProfiles, codolioUrl } from '../data/portfolio';
 import { CountNumber } from './animations/MotionExtras';
 import './BeyondEditor.css';
 
@@ -195,26 +195,33 @@ export default function BeyondEditor() {
 
         <div className="be-coding">
           <div className="be-heading-block be-coding-title">
-            <p className="be-section-label"><span>04</span> / CODING CHALLENGES</p>
+            <p className="be-section-label"><span>04</span> / CODING CHALLENGES &amp; HACKATHONS</p>
             <h3>One problem <em>at a time.</em></h3>
-            <p>Consistent practice across coding platforms, each challenge adding another lesson.</p>
+            <p>From consistent coding practice to time-bound hackathons, every challenge is an opportunity to learn, build and improve.</p>
           </div>
+          <a className="be-codolio-banner" href={codolioUrl} target="_blank" rel="noopener noreferrer">
+            <div className="be-codolio-copy">
+              <span className="be-section-label">MY CODING JOURNEY</span>
+              <strong><CountNumber text={String(codingProfiles.reduce((sum, site) => sum + Number(site.count), 0))} /></strong>
+              <span>Problems solved across {codingProfiles.length} platforms</span>
+            </div>
+            <span className="be-codolio-link">VIEW CODOLIO PROFILE <i aria-hidden="true">↗</i></span>
+          </a>
           <div className="be-coding-grid">
-            {codingProfiles.map((site, index) => (
+            {codingProfiles.map(site => (
               <a href={site.url} key={site.name} className="be-coding-card" target="_blank" rel="noopener noreferrer" aria-label={'View '+site.name+' coding profile'}>
-                <span className="be-coding-platform"><span className="be-coding-symbol" aria-hidden="true">{['⌘', '{ }', '</>'][index]}</span>{site.name}</span>
+                <span className="be-coding-platform"><span className="be-coding-symbol" aria-hidden="true">{site.symbol}</span>{site.name}</span>
                 <strong><CountNumber text={site.count} /></strong>
-                <span className="be-coding-subline">Problems solved · résumé figure</span>
+                <span className="be-coding-subline">Problems solved</span>
                 <span className="be-coding-explore">VIEW PROFILE <i aria-hidden="true">↗</i></span>
                 <span className="be-coding-pulse" aria-hidden="true"/>
               </a>
             ))}
           </div>
-        </div>
 
         <div className="be-hackathons">
           <div className="be-heading-block be-hackathon-title">
-            <p className="be-section-label"><span>05</span> / HACKATHON PARTICIPATION</p>
+            <p className="be-section-label">BEYOND INDIVIDUAL PRACTICE</p>
             <h3>Ideas against <em>the clock.</em></h3>
             <p>Three time-bound hackathon experiences, each an opportunity to explore ideas and practice problem-solving under pressure.</p>
           </div>
@@ -230,12 +237,13 @@ export default function BeyondEditor() {
           </div>
           <p className="be-hackathon-total"><strong>84 hours</strong> of combined hackathon event duration <span aria-hidden="true">✳</span></p>
         </div>
+        </div>
 
         <div className="be-endnote">
           <span aria-hidden="true">✳</span>
           <p>There's always something new to learn — and something better to build.</p>
         </div>
-        <p className="be-verification-note">Problem counts come from an earlier résumé and are not live totals. Please verify certification details before publishing.</p>
+        <p className="be-verification-note">Problem counts are manually updated and may differ from live platform totals.</p>
       </div>
     </section>
   );

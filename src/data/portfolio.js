@@ -200,10 +200,13 @@ export const certifications = [
 ];
 
 export const codingProfiles = [
-  { name: 'LeetCode', count: '150+', note: 'problems recorded in earlier résumé', url: 'https://leetcode.com/u/Abi45/' },
-  { name: 'CodeChef', count: '400+', note: 'problems recorded in earlier résumé', url: 'https://www.codechef.com/users/abinesh45' },
-  { name: 'Code360', count: '50+', note: 'problems recorded in earlier résumé', url: 'https://www.naukri.com/code360/profile/AbineshGiriraj' },
+  { name: 'LeetCode', count: '161', symbol: '⌘', url: 'https://leetcode.com/u/Abi45/' },
+  { name: 'CodeChef', count: '465', symbol: '{ }', url: 'https://www.codechef.com/users/abinesh45' },
+  { name: 'Code360', count: '95', symbol: '</>', url: 'https://www.naukri.com/code360/profile/AbineshGiriraj' },
+  { name: 'GeeksforGeeks', count: '55', symbol: 'GfG', url: 'https://www.geeksforgeeks.org/profile/05abinnl7q?tab=activity' },
 ];
+
+export const codolioUrl = 'https://codolio.com/profile/abi45';
 
 export const languages = ['Tamil', 'Kannada', 'English'];
 export const strengths = ['Problem Solving', 'Teamwork', 'Adaptability', 'Time Management', 'Communication'];
