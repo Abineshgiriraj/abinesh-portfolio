@@ -79,6 +79,14 @@ export default function BeyondEditor() {
           y: 0, opacity: 1, scale: 1, duration: 0.95, stagger: 0.14, ease: 'power3.out',
           scrollTrigger: { trigger: '.be-coding-grid', start: 'top 90%', once: true }
         });
+        gsap.fromTo('.be-hackathon-title', { y: 40, opacity: 0 }, {
+          y: 0, opacity: 1, duration: 0.85, ease: 'power3.out',
+          scrollTrigger: { trigger: '.be-hackathons', start: 'top 82%', once: true }
+        });
+        gsap.fromTo('.be-hackathon-card', { y: 45, opacity: 0 }, {
+          y: 0, opacity: 1, duration: 0.85, stagger: 0.12, ease: 'power3.out', clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.be-hackathon-grid', start: 'top 90%', once: true }
+        });
         gsap.fromTo('.be-endnote', { y: 25, opacity: 0 }, {
           y: 0, opacity: 1, duration: 0.85, ease: 'power3.out',
           scrollTrigger: { trigger: '.be-endnote', start: 'top 92%', once: true }
@@ -202,6 +210,25 @@ export default function BeyondEditor() {
               </a>
             ))}
           </div>
+        </div>
+
+        <div className="be-hackathons">
+          <div className="be-heading-block be-hackathon-title">
+            <p className="be-section-label"><span>05</span> / HACKATHON PARTICIPATION</p>
+            <h3>Ideas against <em>the clock.</em></h3>
+            <p>Three time-bound hackathon experiences, each an opportunity to explore ideas and practice problem-solving under pressure.</p>
+          </div>
+          <div className="be-hackathon-grid">
+            {[{ count: '3', label: 'Hackathons participated in', symbol: '✳', detail: 'Hands-on challenges' }, { count: '2', label: '24-hour hackathons', symbol: '24', detail: '24 hours per event' }, { count: '1', label: '36-hour hackathon', symbol: '36', detail: '36-hour challenge' }].map(item => (
+              <article className="be-coding-card be-hackathon-card" key={item.label}>
+                <span className="be-coding-platform"><span className="be-coding-symbol" aria-hidden="true">{item.symbol}</span>{item.label}</span>
+                <strong><CountNumber text={item.count} /></strong>
+                <span className="be-coding-subline">{item.detail}</span>
+                <span className="be-coding-pulse" aria-hidden="true" />
+              </article>
+            ))}
+          </div>
+          <p className="be-hackathon-total"><strong>84 hours</strong> of combined hackathon event duration <span aria-hidden="true">✳</span></p>
         </div>
 
         <div className="be-endnote">
