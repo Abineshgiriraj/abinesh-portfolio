@@ -3,7 +3,6 @@ import './ContactForm.css';
 
 export default function ContactForm({ destination }) {
   const [status, setStatus] = useState('idle');
-  const [error, setError] = useState('');
 
   async function submit(event) {
     event.preventDefault();
@@ -11,7 +10,6 @@ export default function ContactForm({ destination }) {
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
     setStatus('sending');
-    setError('');
     try {
       const formData = new FormData(form);
       const payload = Object.fromEntries(formData.entries());
@@ -32,9 +30,9 @@ export default function ContactForm({ destination }) {
       }
       setStatus('sent');
       form.reset();
-    } catch (err) {
+    } catch {
       setStatus('error');
-      setError(err.message || 'Please try again or email me directly.');
+      // Keep provider-specific errors out of the public interface.
     }
   }
 
@@ -43,7 +41,7 @@ export default function ContactForm({ destination }) {
       <div className="ag-contact-form-heading">
         <span className="cin-overline">SEND A MESSAGE / 01</span>
         <h3>Tell me what you're <em>thinking.</em></h3>
-        <p>Introduce yourself and share your idea. I'll get the message in my inbox once the form is activated.</p>
+        <p>Introduce yourself and share your idea. I'd love to hear from you.</p>
       </div>
       <div className="ag-contact-form-grid">
         <label htmlFor="visitor-name">Your name<span>*</span>
@@ -65,12 +63,8 @@ export default function ContactForm({ destination }) {
       <button type="submit" className="ag-contact-submit" disabled={status === 'sending'}>
         {status === 'sending' ? 'Sending message…' : 'Send your message'} <span aria-hidden="true">↗</span>
       </button>
-      {status === 'sent' && <p role="status" className="ag-contact-success">Your message was accepted by the form service. Please verify it arrived in my inbox.</p>}
-      {status === 'activation' && <div role="alert" className="ag-contact-error">
-        <strong>Email activation required.</strong> FormSubmit has sent an activation email to my Gmail account. I must open that email, click <strong>Activate Form</strong>, then test the form again. Your message has not been confirmed as delivered. You can also <a href={'mailto:'+destination}>email me directly</a>.
-      </div>}
-      {status === 'error' && <p role="alert" className="ag-contact-error">Could not send the message: {error}. You can also <a href={'mailto:'+destination}>email me directly</a>.</p>}
-      <p className="ag-contact-note">Messages are handled by FormSubmit and forwarded to my email. Please don't include passwords or sensitive information.</p>
+      {status === 'sent' && <p role="status" className="ag-contact-success">Thanks for reaching out! Your message has been submitted.</p>}
+      {(status === 'activation' || status === 'error') && <p role="alert" className="ag-contact-error">I couldn't receive your message right now. Please try again later or <a href={'mailto:'+destination}>email me directly</a>.</p>}
     </form>
   );
 }
