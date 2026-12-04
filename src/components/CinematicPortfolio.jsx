@@ -25,6 +25,8 @@ const navLinks = [
   { label: 'Beyond code', href: '#beyond' },
 ];
 
+const collegeEducation = education.find(item => item.degree.startsWith('B.Tech'));
+
 const chapters = [
   { id: 'home', number: '01' },
   { id: 'about', number: '02' },
@@ -215,7 +217,15 @@ function App() {
               </div>
               <div className="cin-timeline">
                 <span className="cin-timeline-track" aria-hidden="true" /><span className="cin-timeline-progress" aria-hidden="true" />
-                {experience.map((job) => (
+                <article className="cin-timeline-entry cin-timeline-education" data-reveal>
+                  <span className="cin-timeline-node" aria-hidden="true" />
+                  <span className="cin-timeline-date">{collegeEducation.period}</span>
+                  <span className="cin-timeline-kind">The foundation</span>
+                  <h3>{collegeEducation.degree}</h3>
+                  <h4>{collegeEducation.institution}</h4>
+                  <p>Building the academic foundations that led to my interest in intelligent applications and full-stack engineering.</p>
+                </article>
+                {[...experience].reverse().map((job) => (
                   <article className="cin-timeline-entry" key={job.organization} data-reveal>
                     <span className="cin-timeline-node" aria-hidden="true" />
                     <span className="cin-timeline-date">{job.period}</span>
@@ -227,14 +237,7 @@ function App() {
                     <div className="cin-chip-list">{job.technologies.map(item => <span key={item}>{item}</span>)}</div>
                   </article>
                 ))}
-                <article className="cin-timeline-entry cin-timeline-education" data-reveal>
-                  <span className="cin-timeline-node" aria-hidden="true" />
-                  <span className="cin-timeline-date">{education[0].period}</span>
-                  <span className="cin-timeline-kind">The foundation</span>
-                  <h3>{education[0].degree}</h3>
-                  <h4>{education[0].institution}</h4>
-                  <p>Building the academic foundations that led to my interest in intelligent applications and full-stack engineering.</p>
-                </article>
+
               </div>
             </div>
           </div>

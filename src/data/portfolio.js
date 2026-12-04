@@ -160,16 +160,22 @@ export const skills = [
 
 export const education = [
   {
-    degree: 'B.Tech — Artificial Intelligence and Data Science',
-    institution: 'KIT — Kalaignar Karunanidhi Institute of Technology',
-    period: '2022 — 2026',
-    detail: 'CGPA: 7.5',
-  },
-  {
     degree: 'Higher Secondary and Secondary School Education',
     institution: 'Gandhi Vidyalaya Matriculation School',
     period: '2019 — 2022',
     detail: 'HSC and SSLC',
+  },
+  {
+    degree: 'Diploma in IT Programming',
+    institution: 'LIVEWIRE',
+    period: '25 June 2022 — 28 November 2022',
+    detail: 'Professional Certification',
+  },
+  {
+    degree: 'B.Tech — Artificial Intelligence and Data Science',
+    institution: 'KIT — Kalaignar Karunanidhi Institute of Technology',
+    period: '2022 — 2026',
+    detail: 'CGPA: 7.5',
   },
 ];
 
@@ -190,7 +196,7 @@ export const certifications = [
   { title: 'Machine Learning', issuer: 'Altair' },
   { title: 'Foundations of Data Science', issuer: 'Coursera' },
   { title: 'HTML, CSS and JavaScript', issuer: 'DigiLabes' },
-  { title: 'IT Programming', issuer: 'Training / Diploma (provider to verify)' },
+  { title: 'Diploma in IT Programming', issuer: 'LIVEWIRE · Certification' },
 ];
 
 export const codingProfiles = [
